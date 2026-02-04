@@ -1,0 +1,177 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage[margin=0.75in]{geometry}
+
+\pagestyle{empty}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+\vspace{-8pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\titlerule \vspace{-5pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+\item\small{#1 \vspace{-2pt}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+\vspace{-2pt}\item
+\begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & \textbf{#2} \\
+    \textit{#3} & \textit{#4} \\
+\end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+\vspace{-2pt}\item
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    #1 & \textit{#2} \\
+\end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+    \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+    \newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in]}
+        \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+        
+        %-------------------------------------------
+        %%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        
+        \begin{document}
+        
+        %----------HEADING----------
+        \begin{center}
+            \textbf{\Huge Hazem Yasin} \\ \vspace{5pt}
+            \textbf{Full-Stack Software Engineer (.NET \& Angular)} \\ \vspace{8pt}
+            +20 106 802 3545 | 
+            \href{mailto:hazem.yasin.1416@gmail.com}{hazem.yasin.1416@gmail.com} | 
+            Giza, Egypt \\
+            \href{https://linkedin.com/in/hazem-ya-sin}{linkedin.com/in/hazem-ya-sin} | 
+            \href{https://github.com/Hazem-Yasin}{github.com/Hazem-Yasin}
+        \end{center}
+        
+        %-----------SUMMARY-----------
+        \section{SUMMARY}
+        Full-Stack Software Engineer with 1+ year of professional experience delivering scalable web applications using .NET Core, C\#, Angular, and SQL Server at IBM and Smartly Techs. Specialized in building RESTful APIs, optimizing database performance, and implementing clean architecture patterns. Reduced system response times by 40\% through automation and improved query performance by 25\% through database optimization. Proficient in modern software development practices including TDD, CI/CD, Agile/Scrum, and microservices architecture.
+        
+        %-----------SKILLS-----------
+        \section{TECHNICAL SKILLS}
+        \begin{itemize}[leftmargin=0.15in, label={}]
+            \item{
+            \textbf{Languages \& Frameworks:} C\#, .NET Core, ASP.NET Core Web API, ASP.NET MVC, Entity Framework Core, Angular 15+, TypeScript, JavaScript (ES6+), HTML5, CSS3 \\
+            \textbf{Backend Development:} RESTful API Design, Microservices Architecture, LINQ, Async/Await, Dependency Injection, JWT Authentication, ASP.NET Identity, AutoMapper, Middleware, SignalR \\
+            \textbf{Frontend Development:} Angular (Components, Services, RxJS, NgRx, Routing), Reactive Forms, State Management, Bootstrap, Responsive Design, SPA Architecture \\
+            \textbf{Database:} SQL Server, T-SQL, Stored Procedures, Query Optimization, Database Design, Normalization, Entity Framework Core, LINQ to SQL, ADO.NET, Database Migrations \\
+            \textbf{Architecture \& Design:} Clean Architecture, SOLID Principles, Repository Pattern, Unit of Work, Design Patterns (Factory, Strategy, Singleton), OOP, MVC, N-Tier Architecture \\
+            \textbf{Testing:} Unit Testing (xUnit, NUnit), Integration Testing, TDD, Mocking (Moq), Test Coverage Analysis \\
+            \textbf{DevOps \& Cloud:} Microsoft Azure (App Service, SQL Database, Deployment), AWS, Docker, CI/CD Pipelines, Git, GitHub, Azure DevOps \\
+            \textbf{Tools \& Methodologies:} Visual Studio, VS Code, SSMS, Postman, Swagger, Agile/Scrum, Sprint Planning, Code Reviews, REST Client
+            }
+        \end{itemize}
+        
+        %-----------EXPERIENCE-----------
+        \section{PROFESSIONAL EXPERIENCE}
+        \resumeSubHeadingListStart
+        
+        \resumeSubheading
+        {Software Developer (Technical Support Engineer)}{Sep 2024 - Present}
+        {IBM}{Giza, Egypt}
+        \resumeItemListStart
+        \resumeItem{Develop and maintain internal full-stack web applications using .NET Core, ASP.NET Core Web API, Angular, and SQL Server, collaborating with cross-functional teams in Agile sprints}
+        \resumeItem{Engineered Queue Catcher Chrome extension with Slack API integration, reducing team response delays by 40\% and improving workflow efficiency for 15+ support agents through real-time call volume monitoring}
+        \resumeItem{Architected and deployed QuizBee role-based quiz platform with ASP.NET Core Web API, implementing admin/user access control, automated grading system, and RESTful endpoints for internal training programs}
+        \resumeItem{Participate in sprint planning, code reviews, and technical design sessions with senior developers to ensure scalable, maintainable solutions following SOLID principles}
+        \resumeItem{Resolve 50+ enterprise technical support tickets monthly maintaining 95\% customer satisfaction, while balancing full-stack development responsibilities}
+        \resumeItem{Created technical documentation and knowledge base articles reducing recurring support issues by 25\% and improving team onboarding efficiency}
+        \resumeItemListEnd
+        
+        \resumeSubheading
+        {Backend .NET Developer Intern}{Jun 2024 - Jul 2024}
+        {Smartly Techs}{Giza, Egypt}
+        \resumeItemListStart
+        \resumeItem{Contributed to 2 enterprise e-commerce platforms using NopCommerce (ASP.NET Core) serving 10,000+ active users by developing custom plugins and extending core functionality}
+        \resumeItem{Built secure RESTful APIs with ASP.NET Core Web API implementing JWT authentication, authorization middleware, and role-based access control for protected endpoints}
+        \resumeItem{Optimized SQL Server database schemas and wrote complex T-SQL queries and stored procedures, improving data retrieval performance by 25\% through indexing and query optimization}
+        \resumeItem{Implemented CRUD operations using Repository Pattern and Unit of Work design patterns ensuring clean, maintainable, and testable code architecture}
+        \resumeItem{Collaborated in code reviews applying SOLID principles, participated in pull request workflows, and managed feature branches using Git in Agile environment}
+        \resumeItem{Developed integration tests using xUnit to ensure API reliability and data integrity across multiple service layers}
+        \resumeItemListEnd
+        
+        \resumeSubHeadingListEnd
+        
+        %-----------PROJECTS-----------
+        \section{TECHNICAL PROJECTS}
+        \resumeSubHeadingListStart
+        
+        \resumeProjectHeading
+        {\textbf{Bulky\_Book - Full-Stack E-Commerce Application} | ASP.NET Core MVC, Azure, SQL Server, Stripe API}{}
+        \resumeItemListStart
+        \resumeItem{Developed production-ready e-commerce platform with complete order management system, shopping cart, user authentication, and Stripe payment gateway integration}
+        \resumeItem{Deployed to Microsoft Azure with automated CI/CD pipeline, implementing Entity Framework Core migrations and Azure SQL Database for data persistence}
+        \resumeItem{Built admin dashboard with order tracking, inventory management, and email notification system using SendGrid API}
+        \resumeItem{Implemented clean architecture with Repository/Unit of Work patterns, achieving 80\%+ code coverage through unit and integration testing}
+        \resumeItemListEnd
+        
+        \resumeProjectHeading
+        {\textbf{Wara3 - Habit Tracking \& Recovery Platform} | ASP.NET Core Web API, Angular, SQL Server}{}
+        \resumeItemListStart
+        \resumeItem{Architected full-stack addiction recovery application with RESTful API backend and responsive Angular frontend featuring reactive forms and RxJS-based state management}
+        \resumeItem{Implemented JWT-based authentication, role management, progress tracking dashboard with real-time statistics, and personalized motivational content delivery}
+        \resumeItem{Designed normalized SQL Server database with Entity Framework Core optimizing for efficient querying of user progress, milestones, and habit streaks}
+        \resumeItem{Integrated Angular Material UI components and applied responsive design principles for seamless mobile and desktop experiences}
+        \resumeItemListEnd
+        
+        \resumeProjectHeading
+        {\textbf{QuizBee - Quiz Management Platform} | ASP.NET Core Web API, Angular, SQL Server, ASP.NET Identity}{}
+        \resumeItemListStart
+        \resumeItem{Built role-based quiz platform with Admin/User access control featuring automated grading, pass/fail evaluation, and detailed performance analytics}
+        \resumeItem{Developed RESTful API endpoints following Repository and Unit of Work patterns with comprehensive Swagger documentation}
+        \resumeItem{Designed complex database relationships between users, quizzes, questions, answers, and results with proper normalization and foreign key constraints}
+        \resumeItem{Implemented secure authentication using ASP.NET Core Identity with custom role management and authorization policies}
+        \resumeItemListEnd
+        
+        \resumeProjectHeading
+        {\textbf{Queue Catcher - Chrome Extension} | JavaScript, Chrome APIs, Slack API, REST Integration}{}
+        \resumeItemListStart
+        \resumeItem{Engineered Chrome extension monitoring real-time call volume changes, automatically notifying 15+ agents via Slack API webhooks}
+        \resumeItem{Implemented background service workers for continuous monitoring and REST API integration for seamless team communication}
+        \resumeItem{Reduced response delays by 40\% through automated notifications, significantly improving team efficiency and customer service metrics}
+        \resumeItemListEnd
+        
+        \resumeSubHeadingListEnd
+        
+        %-----------EDUCATION-----------
+        \section{EDUCATION \& TRAINING}
+        \resumeSubHeadingListStart
+        \resumeSubheading
+        {Diploma in Full-Stack (.NET) Software Development}{2024}
+        {Meta Classroom Learning Center}{Giza, Egypt}
+        \resumeItemListStart
+        \resumeItem{Completed 400+ hours intensive hands-on training in .NET Core, ASP.NET MVC, Web API, Entity Framework Core, Angular, SQL Server, and modern software architecture patterns}
+        \resumeItemListEnd
+        \resumeSubHeadingListEnd
+        
+        %-----------CERTIFICATIONS-----------
+        \section{CERTIFICATIONS}
+        \resumeSubHeadingListStart
+        \resumeProjectHeading
+        {\textbf{.NET Core MVC - The Complete Guide 2024 [.NET 8 E-Commerce]} | Udemy - Bhrugen Patel}{Jan 2025}
+        \resumeProjectHeading
+        {\textbf{The Complete JavaScript Course 2024: From Zero to Expert!} | Udemy - Jonas Schmedtmann}{May 2024}
+        \resumeProjectHeading
+        {\textbf{The Web Developer Bootcamp 2024} | Udemy - Colt Steele}{May 2024}
+        \resumeSubHeadingListEnd
+        
+        %-------------------------------------------
+        \end{document}
