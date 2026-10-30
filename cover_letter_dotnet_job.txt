@@ -1,0 +1,22 @@
+Hazem Yasin
+Giza, Egypt | +20 106 802 3545 | hazem.yasin.1416@gmail.com
+linkedin.com/in/hazem-ya-sin | github.com/Hazem-Yasin
+
+Dear Hiring Team,
+
+I am applying for the Microsoft .NET Stack Developer role. I build end-to-end web applications with C#, .NET 8, ASP.NET Core, Angular and SQL Server, and this role matches that work closely.
+
+At IBM, I design and maintain internal full-stack applications in Agile/Scrum sprints. My main project is QuizBee, an assessment platform that replaced a fully manual process. It has an ASP.NET Core Web API, an Angular 20 SPA, and SQL Server with EF Core migrations. It also has JWT and two-factor authentication, automated grading, certificate generation and analytics dashboards. I connected the Angular UI to a service/repository business logic layer through REST APIs, and I containerized the whole stack with Docker and Nginx. I also built Queue Catcher, a Chrome extension that cut team response delays by 40%.
+
+On the database side, I work with SQL Server, Azure SQL and MySQL. During my internship at Smartly Techs, I optimized schemas and stored procedures, which improved query performance by 25%. I also built JWT-secured APIs and custom plugins for NopCommerce e-commerce platforms with 10,000+ users.
+
+To cover the rest of your stack, I recently built two projects of my own, both on GitHub. SprintBoard (github.com/Hazem-Yasin/SprintBoard) is a sprint-planning and Kanban app with a jQuery and Knockout.js front end, an ASP.NET Core API, EF Core on SQL Server/Azure SQL or MySQL, and an Azure DevOps pipeline with Bicep templates. AssetDesk (github.com/Hazem-Yasin/AssetDesk) is an asset-tracking app with a React and TypeScript front end, a .NET 8 API on MySQL, file storage on AWS S3, and a GitHub Actions pipeline. Both are tested, and AssetDesk's tests also run against a real MySQL server in CI.
+
+For cloud and continuous delivery, I deployed my BulkyBook e-commerce application (ASP.NET Core MVC, Stripe) to Microsoft Azure App Service with Azure SQL and an automated CI/CD pipeline. I am comfortable with Azure DevOps, Git workflows, code reviews and sprint planning, and I write xUnit tests as part of my normal delivery. To be clear about scope, the Azure and AWS templates in my two new projects are written but not deployed to live environments.
+
+Most of my professional front-end work is in Angular and TypeScript. React, jQuery and Knockout.js are things I have used in these projects rather than in production, and I pick up new front-end libraries quickly.
+
+I would welcome the chance to discuss how I can contribute to your team. Thank you for your time and consideration.
+
+Sincerely,
+Hazem Yasin
