@@ -1,0 +1,130 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage{cmap}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage[top=0.45in, bottom=0.45in, left=0.6in, right=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{empty}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\titlerule \vspace{-3pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item #1
+}
+\newcommand{\resumeSubheading}[4]{
+  \item
+  \textbf{#1} \hfill \textbf{#2} \\
+  \textit{#3} \hfill \textit{#4}
+}
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+  \textbf{#1} \hfill \textit{#2}
+}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}, itemsep=4pt, parsep=0pt, topsep=3pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, itemsep=1.5pt, parsep=0pt, topsep=2pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{1pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge Hazem Yasin} \\ \vspace{4pt}
+    Cloud \& DevOps Engineer $|$ Infrastructure Automation \& CI/CD \\ \vspace{6pt}
+    +20 106 802 3545 $|$
+    \href{mailto:hazem.yasin.1416@gmail.com}{hazem.yasin.1416@gmail.com} $|$
+    Giza, Egypt $|$
+    \href{https://linkedin.com/in/hazem-ya-sin}{linkedin.com/in/hazem-ya-sin} $|$
+    \href{https://github.com/Hazem-Yasin}{github.com/Hazem-Yasin}
+\end{center}
+
+%-----------SUMMARY-----------
+\section{SUMMARY}
+Cloud and DevOps Engineer with strong hands-on experience in containerization, Infrastructure-as-Code (IaC), CI/CD automation, and cloud platforms (Microsoft Azure, AWS). Proven expertise building multi-stage Azure DevOps and GitHub Actions pipelines, containerizing multi-tier applications with Docker and Nginx, deploying cloud infrastructure using Bicep and CloudFormation, and developing real-time operational alerting workflows that reduced team incident response lag by 40\%.
+
+%-----------SKILLS-----------
+\section{TECHNICAL SKILLS}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \item \textbf{Cloud Platforms:} Microsoft Azure (App Service, Azure SQL, Staging Slots), AWS (Amazon S3, IAM, CloudFormation)
+    \item \textbf{Containerization \& Orchestration:} Docker, Docker Compose, Multi-stage Docker Builds, Nginx (Reverse Proxy \& Ingress)
+    \item \textbf{CI/CD \& Automation:} Azure DevOps Pipelines (YAML), GitHub Actions (Matrix workflows, Service containers), Git, Webhooks
+    \item \textbf{Infrastructure as Code (IaC):} Azure Bicep, AWS CloudFormation, EF Core Migration Bundles
+    \item \textbf{Scripting \& Languages:} PowerShell, Bash, Python, C\# (.NET 8), YAML, JSON, T-SQL
+    \item \textbf{Monitoring \& Operations:} Real-Time Webhook Alerting, Health-Check Probes, Postman API Testing, Agile/Scrum
+\end{itemize}
+
+%-----------EXPERIENCE-----------
+\section{PROFESSIONAL EXPERIENCE}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{DevOps \& Technical Support Specialist}{Sep 2024 -- Present}
+{IBM}{Giza, Egypt}
+\resumeItemListStart
+    \resumeItem{Containerized \textbf{QuizBee} multi-tier platform (Angular 20 SPA, ASP.NET Core API, SQL Server) using Docker Compose and multi-stage builds with Nginx reverse proxy and health-check dependencies}
+    \resumeItem{Engineered and deployed \textbf{Queue Catcher}, an automated real-time alert bot that monitors ticket queues and sends Slack webhook alerts, slashing team response latency by \textbf{40\%}}
+    \resumeItem{Automated database migration executions upon container startup, eliminating manual provisioning steps}
+    \resumeItem{Provided enterprise L2/L3 hardware and systems support across global client environments, maintaining \textbf{95\% CSAT}}
+\resumeItemListEnd
+
+\resumeSubheading
+{Backend Developer Intern}{Jun 2024 -- Jul 2024}
+{Smartly Techs}{Giza, Egypt}
+\resumeItemListStart
+    \resumeItem{Maintained CI testing pipelines for multi-tenant e-commerce platforms serving 10,000+ active users}
+    \resumeItem{Managed Git branching strategies, pull requests, and automated regression testing workflows}
+    \resumeItem{Optimized backend database queries by \textbf{25\%}, improving application responsiveness and server resource utilization}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{CLOUD & DEVOPS PROJECTS}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{SprintBoard -- Multi-Stage Azure DevOps Pipeline \& IaC}{\href{https://github.com/Hazem-Yasin/SprintBoard}{github.com/Hazem-Yasin/SprintBoard}}
+\resumeItemListStart
+    \resumeItem{\textbf{Stack:} Azure DevOps, Azure Bicep, Azure App Service, Azure SQL, Docker, C\#, .NET 8, xUnit}
+    \resumeItem{Authored an end-to-end multi-stage Azure DevOps YAML pipeline: lint, build, test, coverage reporting, EF Core migration bundle generation, and staging slot deployment}
+    \resumeItem{Wrote reusable Infrastructure as Code (IaC) templates in \textbf{Bicep} provisioning App Service plans and Azure SQL databases}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{AssetDesk -- Automated CI/CD \& AWS Cloud Storage}{\href{https://github.com/Hazem-Yasin/AssetDesk}{github.com/Hazem-Yasin/AssetDesk}}
+\resumeItemListStart
+    \resumeItem{\textbf{Stack:} GitHub Actions, AWS S3, AWS CloudFormation, Docker, MySQL 8, Vite/React, .NET 8}
+    \resumeItem{Architected a GitHub Actions workflow spinning up transient MySQL service containers to run 52 integration tests on PRs}
+    \resumeItem{Built cloud file storage abstraction utilizing Amazon S3 APIs with automated CloudFormation stack provisioning}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{EDUCATION \& CERTIFICATIONS}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Diploma in Full-Stack (.NET) Software Development}{2024}
+{Meta Classroom Learning Center}{Giza, Egypt}
+
+\resumeSubHeadingListEnd
+
+\vspace{-4pt}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \item \textbf{Certifications:} .NET Core MVC -- Complete Guide [.NET 8 E-Commerce] (Udemy, 2025) $|$ The Complete JavaScript Course (Udemy, 2024)
+\end{itemize}
+
+\end{document}

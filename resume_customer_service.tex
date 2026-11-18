@@ -1,10 +1,10 @@
-\documentclass[letterpaper,11pt]{article}
+\documentclass[letterpaper,10pt]{article}
 \usepackage{cmap}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage[english]{babel}
-\usepackage[top=0.5in, bottom=0.5in, left=0.65in, right=0.65in]{geometry}
+\usepackage[top=0.45in, bottom=0.45in, left=0.6in, right=0.6in]{geometry}
 \usepackage[T1]{fontenc}
 \input{glyphtounicode}
 \pdfgentounicode=1
@@ -27,35 +27,42 @@
   \textbf{#1} \hfill \textbf{#2} \\
   \textit{#3} \hfill \textit{#4}
 }
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}, itemsep=4pt, parsep=0pt, topsep=3pt]}
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+  \textbf{#1} \hfill \textit{#2}
+}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}, itemsep=3pt, parsep=0pt, topsep=2pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, itemsep=1pt, parsep=0pt, topsep=2pt]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, itemsep=1.2pt, parsep=0pt, topsep=1.5pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{1pt}}
+
 %-------------------------------------------
 \begin{document}
 
 %----------HEADING----------
 \begin{center}
     \textbf{\Huge Hazem Yasin} \\ \vspace{4pt}
-    Customer Service \& Technical Support Professional \\ \vspace{6pt}
+    Customer Service \& IT Technical Support Specialist \\ \vspace{6pt}
     +20 106 802 3545 $|$
     \href{mailto:hazem.yasin.1416@gmail.com}{hazem.yasin.1416@gmail.com} $|$
     Giza, Egypt $|$
-    \href{https://linkedin.com/in/hazem-ya-sin}{linkedin.com/in/hazem-ya-sin}
+    \href{https://linkedin.com/in/hazem-ya-sin}{linkedin.com/in/hazem-ya-sin} $|$
+    \href{https://github.com/Hazem-Yasin}{github.com/Hazem-Yasin}
 \end{center}
 
 %-----------SUMMARY-----------
 \section{SUMMARY}
-Customer-focused professional with 6+ years in call center and enterprise support environments. Currently resolving 100+ Lenovo hardware and software tickets monthly for IBM's global clients at a \textbf{95\% customer satisfaction} rate. Experienced in inbound, outbound, and multi-channel support, with a record of meeting AHT, CSAT, SLA, and first-call resolution targets. Calm under pressure, skilled at de-escalating difficult interactions, and able to explain technical issues in plain language. Fluent English and native Arabic.
+Customer-focused Technical Support and Operations Specialist with 8+ years of combined experience across enterprise technical support, customer service, and contact centers. Currently providing L1/L2 technical support at IBM for Lenovo enterprise hardware and software ecosystems, resolving \textbf{100+ cases monthly} at a sustained \textbf{95\% CSAT} rating using Lenovo Diagnostics, Windows Event Viewer, and Device Manager. Proven track record meeting strict AHT, CSAT, SLA, and first-contact resolution (FCR) targets while building internal automation tools (PowerShell, Python, .NET, Slack Webhooks) to streamline shift operations and queue management. Fluent English and native Arabic.
 
 %-----------SKILLS-----------
-\section{CORE SKILLS}
+\section{CORE COMPETENCIES}
 \begin{itemize}[leftmargin=0.15in, label={}]
-    \item \textbf{Customer Service:} Inbound/Outbound Support, Multi-Channel Support (Phone, Email, Chat), De-escalation, Complaint Resolution, First-Call Resolution, Account Management, Upselling \& Retention
-    \item \textbf{Metrics \& Operations:} CSAT, AHT, SLA Adherence, KPI Tracking, Ticket \& Queue Management, Escalation Handling, CRM Systems, Case Documentation
-    \item \textbf{Technical Support:} Hardware \& Software Troubleshooting, Windows 10/11, Remote Support, Basic Networking (TCP/IP, DNS, VPN), Knowledge Base Authoring
-    \item \textbf{Tools \& Automation:} Slack, Microsoft Teams, Microsoft Office, PowerShell, Python, Process Automation
-    \item \textbf{Languages:} English (Fluent), Arabic (Native)
+    \item \textbf{Technical & Hardware Support:} Lenovo Enterprise Devices (ThinkPad, ThinkCentre, ThinkStation), Hardware Diagnostics, Device Manager, Windows Event Viewer, BSOD Crash Analysis, BIOS/UEFI Configuration, Driver Management
+    \item \textbf{OS, Networking & Systems:} Windows 10/11 Enterprise, Linux (Ubuntu), Remote Desktop Assistance (RDP, TeamViewer), TCP/IP, DNS, DHCP, VPN Setup, Enterprise Wi-Fi Troubleshooting, Knowledge Base (KB) Authoring
+    \item \textbf{Customer Experience & Operations:} Inbound/Outbound Support, Multi-Channel Communication (Voice, Email, Chat, CRM), Conflict De-escalation, Customer Retention, Case Documentation, Account Security & Privacy Compliance
+    \item \textbf{Support Metrics & Service SLAs:} CSAT (95\% Sustained Target), Average Handle Time (AHT) Optimization, SLA Adherence, First Contact Resolution (FCR), Incident Queue Management, Tier-2/Tier-3 Global Escalation
+    \item \textbf{Automation & Tooling:} ServiceNow, CRM Systems, PowerShell, Python Scripting, Slack Webhooks, Microsoft Teams, Office 365, Chrome Extension APIs, Linux + Neovim
+    \item \textbf{Languages:} English (Full Professional Proficiency), Arabic (Native)
 \end{itemize}
 
 %-----------EXPERIENCE-----------
@@ -66,58 +73,71 @@ Customer-focused professional with 6+ years in call center and enterprise suppor
 {Technical Support Specialist}{Sep 2024 -- Present}
 {IBM}{Giza, Egypt}
 \resumeItemListStart
-    \resumeItem{Support enterprise customers by phone and ticket for Lenovo devices, handling \textbf{100+ cases a month} at a \textbf{95\% CSAT} rate}
-    \resumeItem{Diagnose and resolve hardware and software issues, then walk non-technical customers through the fix in clear, simple steps}
-    \resumeItem{Escalate high-priority cases to global teams with complete documentation, keeping to SLA and quality standards}
-    \resumeItem{Wrote knowledge base articles that cut recurring tickets by \textbf{25\%} by giving customers better self-service resources}
-    \resumeItem{Built \textbf{Queue Catcher}, a tool that alerts 15+ agents on Slack when call queue volume rises, cutting team response delays by \textbf{40\%}}
-    \resumeItem{Created internal tools for agent onboarding (QuizBee) and break scheduling (BreakBaton) to help the team work more efficiently}
+    \resumeItem{Deliver L1/L2 enterprise technical support via phone, email, and ticketing portals for Lenovo devices, handling \textbf{100+ cases monthly} with a sustained \textbf{95\% CSAT} rating}
+    \resumeItem{Perform root-cause diagnostics on hardware component failures, OS corruption, driver conflicts, and display issues using \textbf{Lenovo Diagnostics}, \textbf{Device Manager}, and \textbf{Windows Event Viewer}}
+    \resumeItem{Collaborate closely with global engineering teams to escalate critical hardware defects with comprehensive telemetry, diagnostic logs, and structured reproduction steps, adhering to stringent SLAs}
+    \resumeItem{Wrote and maintained 20+ Knowledge Base (KB) articles that cut recurring support tickets by \textbf{25\%} by enabling customer self-service}
+    \resumeItem{Engineered internal automation tools to eliminate manual operational overhead:}
+    \begin{itemize}[leftmargin=0.2in, itemsep=1pt, topsep=1pt]
+        \item \textbf{Queue Catcher:} Browser extension monitoring IBM Pulse queue indicators and dispatching Slack alerts to 15+ agents, cutting response delays by \textbf{40\%}
+        \item \textbf{QuizBee:} Web-based training and assessment platform with automated grading used for onboarding new support agents
+        \item \textbf{BreakBaton:} Break scheduling platform with role-based access and cooldown timers ensuring fair shift break distribution
+        \item \textbf{DiscountRadar360:} Notification engine built with .NET Web API delivering location- and time-triggered alerts to employees
+    \end{itemize}
+    \resumeItem{Developed custom Python and PowerShell scripts to automate repetitive ticket triage and documentation workflows}
 \resumeItemListEnd
 
 \resumeSubheading
 {Customer Service Representative}{Jan 2023 -- Jul 2023}
-{Concentrix}{Giza, Egypt}
+{Concentrix}{6th of October, Giza, Egypt}
 \resumeItemListStart
-    \resumeItem{Handled inbound customer inquiries across multiple channels, resolving issues on first contact and keeping satisfaction scores high}
-    \resumeItem{Logged and tracked cases in CRM systems, following escalation paths for complex or unresolved issues}
-    \resumeItem{Consistently met and exceeded KPIs including AHT, CSAT, and first-call resolution targets}
+    \resumeItem{Handled high-volume multi-channel customer interactions (voice, email, live chat), achieving top-tier first-contact resolution (FCR) and customer satisfaction scores}
+    \resumeItem{Logged and tracked customer cases in CRM systems with detailed diagnostic notes, adhering strictly to enterprise escalation procedures and customer data privacy standards}
+    \resumeItem{Consistently exceeded monthly operational KPI benchmarks across AHT, Quality Assurance (QA), and CSAT}
 \resumeItemListEnd
 
 \resumeSubheading
-{Account Advisor}{Jul 2021 -- Oct 2022}
-{Raya CX}{Giza, Egypt}
+{Account Advisor}{Jul 2021 -- Oct 2022 \& Aug 2019 -- Feb 2020}
+{Raya CX}{6th of October, Giza, Egypt}
 \resumeItemListStart
-    \resumeItem{Managed customer accounts and resolved billing, technical, and service issues across phone and digital channels}
-    \resumeItem{Recognized for strong communication and for de-escalating difficult customer interactions}
-    \resumeItem{Kept detailed CRM case records and followed up on open issues until the customer was satisfied}
-    \resumeItem{Consistently achieved SLA targets and contributed to team performance improvement initiatives}
-\resumeItemListEnd
-
-\resumeSubheading
-{Account Advisor}{Aug 2019 -- Feb 2020}
-{Raya CX}{Giza, Egypt}
-\resumeItemListStart
-    \resumeItem{Delivered customer support and account management in high-volume queues, with accurate documentation of every interaction}
+    \resumeItem{Served as direct account advisor resolving complex billing disputes, technical service issues, and account security configurations across phone and digital channels}
+    \resumeItem{Recognized for exceptional communication and conflict de-escalation skills, turning dissatisfied clients into retained accounts}
+    \resumeItem{Maintained 100\% adherence to strict Service Level Agreements (SLAs) across high-volume inbound queues}
+    \resumeItem{Re-hired in 2021 based on exemplary performance history and demonstrated excellence in customer dispute handling}
 \resumeItemListEnd
 
 \resumeSubheading
 {Telesales Agent}{Oct 2017 -- Mar 2018}
-{Teleconnect Contact Center}{Giza, Egypt}
+{Teleconnect Contact Center}{6th of October, Giza, Egypt}
 \resumeItemListStart
-    \resumeItem{Made outbound sales calls, qualified leads, and converted prospects through consultative conversations; met monthly sales targets}
+    \resumeItem{Conducted outbound consultative discovery calls, qualified business prospects, and converted leads, consistently exceeding monthly sales quotas}
+\resumeItemListEnd
+
+\resumeSubheading
+{Travel & Customer Support Intern}{Mar 2016 -- Sep 2016}
+{Egylière}{Cairo, Egypt}
+\resumeItemListStart
+    \resumeItem{Assisted clients with travel bookings, itinerary coordination, customer inquiries, and dispute resolution}
 \resumeItemListEnd
 
 \resumeSubHeadingListEnd
 
-%-----------EDUCATION-----------
-\section{EDUCATION \& TRAINING}
+%-----------EDUCATION & TRAINING-----------
+\section{EDUCATION \& PROFESSIONAL DEVELOPMENT}
 \resumeSubHeadingListStart
 
 \resumeSubheading
-{Diploma in Full-Stack (.NET) Software Development}{2024}
-{Meta Classroom Learning Center}{Giza, Egypt}
+{Diploma in Full-Stack (.NET) Software Development}{May 2023 -- May 2024}
+{Meta Classroom Learning Center}{6th of October, Giza, Egypt}
+\resumeItemListStart
+    \resumeItem{Intensive 1-year career transition program covering C\#, .NET Core, ASP.NET Web API, Angular, SQL Server, and automation}
+\resumeItemListEnd
 
 \resumeSubHeadingListEnd
 
-%-------------------------------------------
+\vspace{-4pt}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \item \textbf{Certifications:} .NET Core MVC -- Complete Guide [.NET 8 E-Commerce] (Udemy, 2025) $|$ The Complete JavaScript Course (Udemy, 2024) $|$ The Web Developer Bootcamp (Udemy, 2024)
+\end{itemize}
+
 \end{document}

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Ecosystem — Architecture & ERD Reference</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --accent-blue: #38bdf8;
+            --accent-purple: #a855f7;
+            --accent-emerald: #34d399;
+            --accent-amber: #fbbf24;
+            --accent-rose: #fb7185;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #475569;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            padding: 24px;
+            line-height: 1.5;
+        }
+
+        .header {
+            max-width: 1200px;
+            margin: 0 auto 24px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-blue { background: rgba(56, 189, 248, 0.2); color: var(--accent-blue); border: 1px solid var(--accent-blue); }
+        .badge-purple { background: rgba(168, 85, 247, 0.2); color: var(--accent-purple); border: 1px solid var(--accent-purple); }
+        .badge-green { background: rgba(52, 211, 153, 0.2); color: var(--accent-emerald); border: 1px solid var(--accent-emerald); }
+        .badge-amber { background: rgba(251, 191, 36, 0.2); color: var(--accent-amber); border: 1px solid var(--accent-amber); }
+        .badge-rose { background: rgba(251, 113, 133, 0.2); color: var(--accent-rose); border: 1px solid var(--accent-rose); }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background: var(--bg-secondary);
+        }
+
+        .tab-btn.active {
+            color: #fff;
+            background: var(--accent-blue);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ERD Canvas */
+        .erd-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            overflow-x: auto;
+        }
+
+        .erd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .erd-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .erd-card-header {
+            padding: 12px 16px;
+            font-weight: bold;
+            font-size: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .erd-card.role .erd-card-header { background: #1e3a8a; color: #93c5fd; }
+        .erd-card.file .erd-card-header { background: #4c1d95; color: #c4b5fd; }
+        .erd-card.project .erd-card-header { background: #064e3b; color: #6ee7b7; }
+        .erd-card.company .erd-card-header { background: #78350f; color: #fde68a; }
+
+        .erd-card-body {
+            padding: 12px 16px;
+            font-size: 0.85rem;
+        }
+
+        .erd-field {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .erd-field:last-child {
+            border-bottom: none;
+        }
+
+        .field-key {
+            color: var(--accent-amber);
+            font-weight: 600;
+            font-family: monospace;
+        }
+
+        .field-type {
+            color: var(--text-muted);
+            font-family: monospace;
+        }
+
+        /* Tables & Lists */
+        .table-responsive {
+            overflow-x: auto;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--bg-primary);
+            color: var(--accent-blue);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .search-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 16px;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .code-pill {
+            font-family: monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--accent-emerald);
+        }
+
+        .connections-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .connection-row {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .node {
+            background: var(--bg-card);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .arrow {
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div>
+            <h1>🗂️ Resume Ecosystem & ERD System Catalog</h1>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">
+                Unified relational reference for resume tracks, projects, company experiences, and skill sets.
+            </p>
+        </div>
+        <div>
+            <span class="badge badge-blue">6 Target Tracks</span>
+            <span class="badge badge-green">7 Key Projects</span>
+            <span class="badge badge-purple">5 Companies</span>
+            <span class="badge badge-rose">Game Dev Suite</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Navigation -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('erd-tab')">📊 ERD & Relational Schema</button>
+            <button class="tab-btn" onclick="showTab('files-tab')">📁 Target Resumes Catalog</button>
+            <button class="tab-btn" onclick="showTab('projects-tab')">🚀 Projects Master Database</button>
+            <button class="tab-btn" onclick="showTab('experience-tab')">🏢 Work Experience Mapping</button>
+            <button class="tab-btn" onclick="showTab('skills-tab')">⚡ Skills Matrix</button>
+        </div>
+
+        <!-- TAB 1: ERD & Relational Schema -->
+        <div id="erd-tab" class="tab-content active">
+            <div class="erd-container">
+                <h3 style="margin-bottom: 16px; color: var(--accent-blue);">Database Schema & Entities</h3>
+                <div class="erd-grid">
+                    
+                    <!-- Role Entity -->
+                    <div class="erd-card role">
+                        <div class="erd-card-header">
+                            <span>TARGET_ROLE</span>
+                            <span class="badge badge-blue">Entity</span>
+                        </div>
+                        <div class="erd-card-body">
+                            <div class="erd-field"><span class="field-key">track_id (PK)</span><span class="field-type">VARCHAR</span></div>
+                            <div class="erd-field"><span>track_name</span><span class="field-type">VARCHAR</span></div>
+                            <div class="erd-field"><span>primary_value</span><span class="field-type">VARCHAR</span></div>
+                            <div class="erd-field"><span>template_file</span><span class="field-type">FK -> RESUME_FILE</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Resume File Entity -->
+                    <div class="erd-card file">
+                        <div class="erd-card-header">
+                            <span>RESUME_TEMPLATE</span>
+                            <span class="badge badge-purple">Entity</span>
+                        </div>
+                        <div class="erd-card-body">
+                            <div class="erd-field"><span class="field-key">file_name (PK)</span><span class="field-type">VARCHAR</span></div>
+                            <div class="erd-field"><span>track_id (FK)</span><span class="field-type">VARCHAR</span></div>
+                            <div class="erd-field"><span>format</span><span class="field-type">LaTeX (.tex)</span></div>
+                            <div class="erd-field"><span>status</span><span class="field-type">Active Single-Page ATS</span></div>
+                            <div class="erd-field"><span>page_target</span><span class="field-type">1 Page</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Project Entity -->
+                    <div class="erd-card project">
+                        <div class="erd-card-header">
+                            <span>PROJECT_ENTRY</span>
+                            <span class="badge badge-green">Entity</span>
+                        </div>
+                        <div class="erd-card-body">
+                            <div class="erd-field"><span class="field-key">project_id (PK)</span><span class="field-type">VARCHAR</span></div>
+                            <div class="erd-field"><span>title</span><span class="field-type">VARCHAR</span></div>
+                            <div class="erd-field"><span>origin</span><span class="field-type">Internal | GitHub | Portfolio</span></div>
+                            <div class="erd-field"><span>github_url</span><span class="field-type">VARCHAR?</span></div>
+                            <div class="erd-field"><span>tech_stack</span><span class="field-type">ARRAY[TEXT]</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Entity -->
+                    <div class="erd-card company">
+                        <div class="erd-card-header">
+                            <span>WORK_EXPERIENCE</span>
+                            <span class="badge badge-amber">Entity</span>
+                        </div>
+                        <div class="erd-card-body">
+                            <div class="erd-field"><span class="field-key">company (PK)</span><span class="field-type">VARCHAR</span></div>
+                            <div class="erd-field"><span>tailored_role</span><span class="field-type">VARCHAR</span></div>
+                            <div class="erd-field"><span>duration</span><span class="field-type">DATE_RANGE</span></div>
+                            <div class="erd-field"><span>core_impact</span><span class="field-type">JSON/METRICS</span></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <h3 style="margin-top: 24px; margin-bottom: 12px; color: var(--accent-emerald);">Relational Flow & Lineage</h3>
+                <div class="connections-visual">
+                    <div class="connection-row">
+                        <span class="node" style="border: 1px solid var(--accent-blue);">Customer Service & IT Support</span>
+                        <span class="arrow">➔ generates ➔</span>
+                        <span class="node" style="border: 1px solid var(--accent-purple);">resume_customer_service.tex</span>
+                        <span class="arrow">➔ links to ➔</span>
+                        <span class="node" style="border: 1px solid var(--accent-amber);">IBM, Concentrix, Raya CX, Teleconnect, Egylière</span>
+                    </div>
+
+                    <div class="connection-row">
+                        <span class="node" style="border: 1px solid var(--accent-rose);">Game Development Track</span>
+                        <span class="arrow">➔ generates ➔</span>
+                        <span class="node" style="border: 1px solid var(--accent-purple);">resume_game_dev.tex</span>
+                        <span class="arrow">➔ links to ➔</span>
+                        <span class="node" style="border: 1px solid var(--accent-emerald);">Action Prototype, Object Pooling, FSM AI, Maya/Blender</span>
+                    </div>
+
+                    <div class="connection-row">
+                        <span class="node" style="border: 1px solid var(--accent-blue);">Backend Developer Track</span>
+                        <span class="arrow">➔ generates ➔</span>
+                        <span class="node" style="border: 1px solid var(--accent-purple);">resume_backend_dev.tex</span>
+                        <span class="arrow">➔ links to ➔</span>
+                        <span class="node" style="border: 1px solid var(--accent-emerald);">AssetDesk, SprintBoard, QuizBee, DiscountRadar360</span>
+                    </div>
+
+                    <div class="connection-row">
+                        <span class="node" style="border: 1px solid var(--accent-blue);">Full-Stack Track</span>
+                        <span class="arrow">➔ generates ➔</span>
+                        <span class="node" style="border: 1px solid var(--accent-purple);">resume_fullstack_dev.tex</span>
+                        <span class="arrow">➔ links to ➔</span>
+                        <span class="node" style="border: 1px solid var(--accent-emerald);">QuizBee, AssetDesk, SprintBoard, Queue Catcher</span>
+                    </div>
+
+                    <div class="connection-row">
+                        <span class="node" style="border: 1px solid var(--accent-blue);">Cloud & DevOps Track</span>
+                        <span class="arrow">➔ generates ➔</span>
+                        <span class="node" style="border: 1px solid var(--accent-purple);">resume_cloud_devops.tex</span>
+                        <span class="arrow">➔ links to ➔</span>
+                        <span class="node" style="border: 1px solid var(--accent-emerald);">SprintBoard (Bicep/Azure), AssetDesk (GitHub Actions CI)</span>
+                    </div>
+
+                    <div class="connection-row">
+                        <span class="node" style="border: 1px solid var(--accent-blue);">Data Engineer Track</span>
+                        <span class="arrow">➔ generates ➔</span>
+                        <span class="node" style="border: 1px solid var(--accent-purple);">resume_data_engineer.tex</span>
+                        <span class="arrow">➔ links to ➔</span>
+                        <span class="node" style="border: 1px solid var(--accent-emerald);">QuizBee Analytics, Query Optimization 25%, AssetDesk MySQL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: Resumes Catalog -->
+        <div id="files-tab" class="tab-content">
+            <input type="text" id="fileFilter" class="search-box" placeholder="Filter files or keywords..." onkeyup="filterTable('fileFilter', 'filesTable')">
+            <div class="table-responsive">
+                <table id="filesTable">
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Target Domain</th>
+                            <th>Status</th>
+                            <th>Core Stack & Value Proposition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong class="code-pill">resume_customer_service.tex</strong></td>
+                            <td>Customer Service & IT Technical Support</td>
+                            <td><span class="badge badge-green">Active (Unified)</span></td>
+                            <td>6+ Years Support Ops, 95% CSAT, AHT/SLA, Lenovo Diagnostics, Device Manager, Windows Event Viewer, IBM, Concentrix, Raya CX, Egylière</td>
+                        </tr>
+                        <tr>
+                            <td><strong class="code-pill">resume_game_dev.tex</strong></td>
+                            <td>Game Development / Gameplay Programmer</td>
+                            <td><span class="badge badge-rose">Active</span></td>
+                            <td>Unity (2D/3D), C#, Autodesk Maya, Blender 3D, FSM, Physics/Raycasts, Vector Math, Game AI, Object Pooling, GC Optimization</td>
+                        </tr>
+                        <tr>
+                            <td><strong class="code-pill">resume_backend_dev.tex</strong></td>
+                            <td>Backend Software Engineer</td>
+                            <td><span class="badge badge-green">Active</span></td>
+                            <td>C#, .NET 8, ASP.NET Core Web API, Clean Architecture, SQL Server, MySQL, Docker, JWT/2FA, DiscountRadar360, Linux + Neovim</td>
+                        </tr>
+                        <tr>
+                            <td><strong class="code-pill">resume_fullstack_dev.tex</strong></td>
+                            <td>Full-Stack Software Engineer</td>
+                            <td><span class="badge badge-green">Active</span></td>
+                            <td>C#, .NET 8, Angular 20 (Signals, Zoneless), React 18 (TypeScript), SQL Server, MySQL, Docker, CI/CD, DiscountRadar360</td>
+                        </tr>
+                        <tr>
+                            <td><strong class="code-pill">resume_data_engineer.tex</strong></td>
+                            <td>Data Engineer / Database Developer</td>
+                            <td><span class="badge badge-green">Active</span></td>
+                            <td>T-SQL, SQL Server 2022, Azure SQL, MySQL 8, Query Optimization (25%), Stored Procedures, Normalization, Python, S3</td>
+                        </tr>
+                        <tr>
+                            <td><strong class="code-pill">resume_cloud_devops.tex</strong></td>
+                            <td>Cloud & DevOps Engineer</td>
+                            <td><span class="badge badge-green">Active</span></td>
+                            <td>Azure (App Service, Azure SQL), AWS (S3, CloudFormation), Docker, Nginx, Azure DevOps Pipelines, Bicep IaC, GitHub Actions</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 3: Projects Master Database -->
+        <div id="projects-tab" class="tab-content">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Project</th>
+                            <th>Origin</th>
+                            <th>Tech Stack</th>
+                            <th>Key Capabilities</th>
+                            <th>Featured In</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>QuizBee</strong></td>
+                            <td><span class="badge badge-blue">IBM Internal</span></td>
+                            <td>ASP.NET Core 8 Web API, Angular 20, SQL Server, Docker, SendGrid</td>
+                            <td>Role-gated quiz engine (Taker/Maker/Admin), automated grading, 12 PDF certificate templates, real-time analytics</td>
+                            <td>All Tracks</td>
+                        </tr>
+                        <tr>
+                            <td><strong>BreakBaton</strong></td>
+                            <td><span class="badge badge-blue">IBM Internal</span></td>
+                            <td>.NET Core, Role-based access, Cooldown logic</td>
+                            <td>Break scheduling platform with cooldown timers ensuring fair shift break distribution and zero queue coverage gaps</td>
+                            <td>resume_customer_service</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DiscountRadar360</strong></td>
+                            <td><span class="badge badge-blue">IBM Internal</span></td>
+                            <td>.NET Web API, .NET MAUI, Alert Engine</td>
+                            <td>Smart notification engine delivering location- and time-triggered company discount alerts to employees</td>
+                            <td>resume_backend_dev, resume_fullstack_dev, resume_customer_service</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Queue Catcher</strong></td>
+                            <td><span class="badge badge-blue">IBM Internal</span></td>
+                            <td>Chrome Extension API, Slack Webhook API, JavaScript, PowerShell</td>
+                            <td>Monitors queue volume surges in real-time, fires Slack webhook alerts to 15+ agents, cut team delay by 40%</td>
+                            <td>resume_fullstack_dev, resume_cloud_devops, resume_data_engineer, resume_customer_service</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AssetDesk</strong></td>
+                            <td><span class="badge badge-green">GitHub Public</span></td>
+                            <td>C#, .NET 8, React, TypeScript, MySQL 8, AWS S3, Docker, GitHub Actions</td>
+                            <td>Optimistic concurrency (HTTP 409 UI flow), rate-limiting, cloud S3 abstraction, 52 API integration tests + 8 React tests</td>
+                            <td>resume_backend_dev, resume_fullstack_dev, resume_data_engineer, resume_cloud_devops</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SprintBoard</strong></td>
+                            <td><span class="badge badge-green">GitHub Public</span></td>
+                            <td>C#, .NET 8, SQL Server / Azure SQL / MySQL, jQuery, Knockout.js, Azure DevOps, Bicep</td>
+                            <td>Kanban drag-and-drop lifecycle, state machine validation, multi-stage Azure DevOps pipeline, Bicep IaC templates</td>
+                            <td>resume_backend_dev, resume_fullstack_dev, resume_cloud_devops, resume_game_dev</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Action Gameplay Prototype</strong></td>
+                            <td><span class="badge badge-rose">Game Portfolio</span></td>
+                            <td>Unity (C#), ScriptableObjects, Physics Raycasting, Cinemachine, Blender</td>
+                            <td>Custom character controller (coyote time, jump buffer, dash), FSM Enemy AI, zero-allocation Object Pooling system</td>
+                            <td>resume_game_dev</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 4: Work Experience Mapping -->
+        <div id="experience-tab" class="tab-content">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Tenure</th>
+                            <th>Domain Tailored Roles</th>
+                            <th>Key Highlights & Metrics</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>IBM</strong></td>
+                            <td>Sep 2024 – Present</td>
+                            <td>Backend Dev / Full-Stack / Data Specialist / DevOps / Technical Support Specialist</td>
+                            <td>Resolving 100+ Lenovo enterprise cases monthly with 95% CSAT; built QuizBee, Queue Catcher, BreakBaton, DiscountRadar360; KB articles cut 25% repeat tickets.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Smartly Techs</strong></td>
+                            <td>Jun 2024 – Jul 2024</td>
+                            <td>Backend .NET Developer Intern / Software Developer Intern</td>
+                            <td>NopCommerce custom plugins for 10,000+ users, RESTful APIs with JWT, optimized SQL Server queries by 25%, xUnit testing.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Concentrix</strong></td>
+                            <td>Jan 2023 – Jul 2023</td>
+                            <td>Customer Service Representative</td>
+                            <td>Multi-channel inbound support, CRM ticketing, first-call resolution, consistently exceeded CSAT & AHT targets.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Raya CX</strong></td>
+                            <td>Jul 2021 – Oct 2022 & Aug 2019 – Feb 2020</td>
+                            <td>Account Advisor</td>
+                            <td>Enterprise account management, billing/technical issue resolution, customer de-escalation, SLA adherence.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Teleconnect</strong></td>
+                            <td>Oct 2017 – Mar 2018</td>
+                            <td>Telesales Agent</td>
+                            <td>Outbound sales qualification, consultative conversion, exceeded monthly sales quotas.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Egylière</strong></td>
+                            <td>Mar 2016 – Sep 2016</td>
+                            <td>Travel & Customer Support Intern</td>
+                            <td>Itinerary coordination, customer bookings, and dispute resolution.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 5: Skills Matrix -->
+        <div id="skills-tab" class="tab-content">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Skill / Tool</th>
+                            <th>Backend</th>
+                            <th>Full-Stack</th>
+                            <th>Data Eng</th>
+                            <th>Cloud/DevOps</th>
+                            <th>Game Dev</th>
+                            <th>Customer & IT Support</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Languages</td>
+                            <td>C# / .NET 8</td>
+                            <td><span class="badge badge-green">Core</span></td>
+                            <td><span class="badge badge-green">Core</span></td>
+                            <td><span class="badge badge-blue">Secondary</span></td>
+                            <td><span class="badge badge-amber">Scripting</span></td>
+                            <td><span class="badge badge-green">Core</span></td>
+                            <td><span class="badge badge-amber">Tooling</span></td>
+                        </tr>
+                        <tr>
+                            <td>Game & 3D</td>
+                            <td>Unity, Maya, Blender, Physics</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td><span class="badge badge-green">Core</span></td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>Frontend</td>
+                            <td>Angular 20 (Signals), React + TS</td>
+                            <td>—</td>
+                            <td><span class="badge badge-green">Core</span></td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>Database</td>
+                            <td>SQL Server, MySQL, Stored Procedures</td>
+                            <td><span class="badge badge-green">Core</span></td>
+                            <td><span class="badge badge-green">Core</span></td>
+                            <td><span class="badge badge-green">Core</span></td>
+                            <td><span class="badge badge-blue">Secondary</span></td>
+                            <td><span class="badge badge-blue">Secondary</span></td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>Cloud & DevOps</td>
+                            <td>Azure, AWS S3, Docker, Bicep, CI/CD</td>
+                            <td><span class="badge badge-blue">Secondary</span></td>
+                            <td><span class="badge badge-green">Core</span></td>
+                            <td><span class="badge badge-blue">Secondary</span></td>
+                            <td><span class="badge badge-green">Core</span></td>
+                            <td><span class="badge badge-blue">Secondary</span></td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>Operations</td>
+                            <td>Enterprise Support, CSAT (95%), Diagnostics</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td><span class="badge badge-amber">Secondary</span></td>
+                            <td><span class="badge badge-blue">Secondary</span></td>
+                            <td>—</td>
+                            <td><span class="badge badge-green">Core</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function filterTable(inputId, tableId) {
+            const input = document.getElementById(inputId);
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById(tableId);
+            const tr = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < tr.length; i++) {
+                let text = tr[i].textContent.toLowerCase();
+                tr[i].style.display = text.indexOf(filter) > -1 ? '' : 'none';
+            }
+        }
+    </script>
+</body>
+</html>
