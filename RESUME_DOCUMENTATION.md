@@ -71,7 +71,7 @@ erDiagram
 | [`resume_data_engineer.tex`](resume_data_engineer.tex) | **Data Systems & Integration Engineer** | Python (pandas, SQLAlchemy), T-SQL, SQL Server 2022, Azure SQL, MySQL 8, Stored Procedures, Index Tuning, Star Schema, SCD Type 2, CDC, Power BI | `SalesFlow` (ETL, CDC, Star Schema), `HR Analytics Data Mart` (SCD Type 2), `QuizBee` (Analytics Engine), Smartly Techs (25% Query Optimization) |
 | [`resume_cloud_devops.tex`](resume_cloud_devops.tex) | **Cloud & DevOps Engineer** | Microsoft Azure (App Service, Azure SQL), AWS (S3, CloudFormation), Docker, Docker Compose, Nginx, Azure DevOps Pipelines, GitHub Actions, Bicep IaC, PowerShell | `SprintBoard` (Multi-stage Azure Pipeline & Bicep IaC), `AssetDesk` (GitHub Actions CI & MySQL service containers), `QuizBee` (Docker & Nginx) |
 | [`resume_game_dev.tex`](resume_game_dev.tex) | **Game Developer / Gameplay Programmer** | Unity (2D/3D), C#, Autodesk Maya, Blender 3D, Godot, Finite State Machines (FSM), Object Pooling, Character Controllers, Game Physics, Vector Math, Game AI | `Action Gameplay Prototype` (Custom physics, FSM AI, Object Pooling, Blender assets), `SprintBoard`, `QuizBee`, Russian Cultural Center (Maya/3D) |
-| [`resume_customer_service.tex`](resume_customer_service.tex) | **Customer Service & IT Technical Support** | Enterprise L1/L2 Support, Lenovo Diagnostics, Device Manager, Windows Event Viewer, BSOD Diagnostics, Hardware/OS Diagnostics, CSAT (95%), SLAs | IBM (Lenovo Enterprise Support), `Queue Catcher`, `QuizBee`, `BreakBaton`, `DiscountRadar360`, Concentrix, Raya CX, Teleconnect, Egylière (8+ yrs) |
+| [`resume_customer_service.tex`](resume_customer_service.tex) | **Customer Service & IT Technical Support** | Enterprise L1 Support, Lenovo Diagnostics, Device Manager, Windows Event Viewer, BSOD Diagnostics, Hardware/OS Diagnostics, CSAT (95%), SLAs | IBM (Lenovo Enterprise Support), `Queue Catcher`, `QuizBee`, `BreakBaton`, `DiscountRadar360`, Concentrix, Raya CX, Teleconnect, Egylière (8+ yrs) |
 
 ---
 
@@ -79,7 +79,7 @@ erDiagram
 
 ### 4.1 IBM (Sep 2024 – Present, Giza, Egypt · On-site)
 * **Domain Roles:** Technical Support Specialist / Software Developer & Technical Specialist
-* **Primary L1/L2 Responsibilities:**
+* **Primary L1 Responsibilities:**
   * Support enterprise clients globally for Lenovo devices (ThinkPad, ThinkCentre, ThinkStation).
   * Resolve complex hardware and software issues using **Lenovo Diagnostics**, **Device Manager**, and **Windows Event Viewer**.
   * Escalate high-priority hardware defects to global engineering with full telemetry logs, adhering to strict SLAs.
