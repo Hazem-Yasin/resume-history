@@ -42,7 +42,7 @@
 %----------HEADING----------
 \begin{center}
     \textbf{\Huge Hazem Yasin} \\ \vspace{4pt}
-    Data Systems \& Integration Engineer $|$ ETL, Data Warehousing \& BI \\ \vspace{6pt}
+    Data Engineer $|$ Python, SQL \& ETL \\ \vspace{6pt}
     +20 106 802 3545 $|$
     \href{mailto:hazem.yasin.1416@gmail.com}{hazem.yasin.1416@gmail.com} $|$
     Giza, Egypt $|$
@@ -50,79 +50,44 @@
     \href{https://github.com/Hazem-Yasin}{github.com/Hazem-Yasin}
 \end{center}
 
-%-----------SUMMARY-----------
 \section{SUMMARY}
-Data Systems and Integration Engineer with a strong foundation in backend software engineering (.NET 8, C\#, Python, SQL Server) and practical expertise designing ETL/ELT pipelines, dimensional data models, and business intelligence solutions. Experienced in extracting data from REST APIs and OLTP systems, applying multi-stage transformations (CDC, SCD Type 2, data validation), and loading clean datasets into data marts and warehouses. Improved SQL Server query performance by 25\% during a backend internship.
+Python and SQL developer targeting data engineering and integration roles. Built a portfolio ETL pipeline with incremental loads, dimensional modeling, and data quality checks; tuned SQL Server queries during a backend internship.
 
-%-----------SKILLS-----------
 \section{TECHNICAL SKILLS}
-\begin{itemize}[leftmargin=0.15in, label={}]
-    \item \textbf{Data Integration \& ETL/ELT:} End-to-End Pipeline Design, Extract--Transform--Load (ETL), Incremental \& Full Loads, Change Data Capture (CDC), Slowly Changing Dimensions (SCD Type 1 \& 2), Data Cleansing \& Mapping Rules, IBM DataStage Concepts
-    \item \textbf{Data Warehousing \& BI:} Dimensional Modeling (Kimball Methodology), Star Schema, Snowflake Schema, Fact \& Dimension Tables, Data Marts, Data Quality Validation, Data Integrity Verification
-    \item \textbf{Databases \& Querying:} Microsoft SQL Server (2019/2022), Azure SQL Database, MySQL 8, PostgreSQL, T-SQL (Stored Procedures, Index Tuning, Execution Plans, Window Functions, CTEs), EF Core Migrations
-    \item \textbf{Languages \& Frameworks:} Python (pandas, NumPy, SQLAlchemy, requests), C\# (.NET 8 / .NET Core), ASP.NET Core Web API, Entity Framework Core, TypeScript, JavaScript
-    \item \textbf{Cloud, DevOps \& Tools:} Microsoft Azure (Azure SQL, App Service), AWS (S3, CloudFormation), Docker, Docker Compose, GitHub Actions, Azure DevOps Pipelines, Bicep (IaC), PowerShell, Linux + Neovim, Git, SSMS, Postman, Swagger
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt]
+    \item \textbf{Languages \& Databases:} Python (pandas, SQLAlchemy), SQL, T-SQL, SQL Server, SQLite, MySQL
+    \item \textbf{Data Integration:} ETL, CSV and REST API ingestion, watermark-based incremental loads, data validation, deduplication
+    \item \textbf{Data Modeling \& Testing:} Kimball star schema, fact and dimension tables, SCD Type 2, stored procedures, indexing, pytest, Git
 \end{itemize}
 
-%-----------EXPERIENCE-----------
+\section{SELECTED DATA PROJECT}
+\resumeSubHeadingListStart
+\resumeProjectHeading{SalesFlow -- Incremental Sales ETL}{\href{https://github.com/Hazem-Yasin/SalesFlow}{GitHub: SalesFlow}}
+\resumeItemListStart
+    \resumeItem{Built a Python pipeline that validates and deduplicates sales records, then loads a SQLite star schema with sales facts and customer, product, and date dimensions.}
+    \resumeItem{Used an updated-at watermark for incremental loads, SCD Type 2 for customer attribute history, and upserts to prevent duplicate facts on reruns.}
+    \resumeItem{Logged invalid rows with rejection reasons, added SQL reporting queries, and wrote 26 pytest tests covering the sample CSV pipeline, reruns, and data quality rules.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
 \section{PROFESSIONAL EXPERIENCE}
 \resumeSubHeadingListStart
-
-\resumeSubheading
-{Data \& Systems Technical Specialist}{Sep 2024 -- Present}
-{IBM}{Giza, Egypt}
+\resumeSubheading{Technical Support Specialist}{Sep 2024 -- Present}{IBM}{Giza, Egypt}
 \resumeItemListStart
-    \resumeItem{Design and implement internal data pipelines in Python and SQL Server, extracting, transforming, and loading operational assessment data into reporting data marts supporting IBM Consulting teams}
-    \resumeItem{Modeled star-schema-aligned data structures with fact tables for quiz submissions and dimension tables for departments, users, and time for \textbf{QuizBee}}
-    \resumeItem{Built \textbf{Queue Catcher}, an automated real-time stream monitor tracking IBM Pulse queue indicators and dispatching Slack webhook alerts, cutting team response latency by \textbf{40\%}}
-    \resumeItem{Developed RESTful data endpoints enabling seamless ingestion and data exchange between transactional systems and BI reporting consumers}
-    \resumeItem{Containerized the QuizBee SQL Server and API stack with Docker Compose and automated database migrations on startup, removing manual provisioning steps}
-    \resumeItem{Authored technical documentation and knowledge base guides that reduced recurring support issues by \textbf{25\%}}
+    \resumeItem{Modeled quiz submissions and user, department, and time dimensions for reporting in QuizBee, an internal assessment tool backed by SQL Server.}
+    \resumeItem{Built REST endpoints that exposed assessment data for internal reporting.}
 \resumeItemListEnd
 
-\resumeSubheading
-{Backend \& Database Developer Intern}{Jun 2024 -- Jul 2024}
-{Smartly Techs}{Cairo, Egypt}
+\resumeSubheading{Backend .NET Developer Intern}{Jun 2024 -- Jul 2024}{Smartly Techs}{Cairo, Egypt}
 \resumeItemListStart
-    \resumeItem{Optimized complex SQL Server database schemas, stored procedures, and indexing strategies, improving query execution performance by \textbf{25\%} across high-volume e-commerce platforms}
-    \resumeItem{Built secure RESTful APIs acting as data integration endpoints between client applications and backend data stores}
-    \resumeItem{Implemented data access layers utilizing Repository and Unit of Work patterns, maintaining clean separation between integration logic and business rules}
-    \resumeItem{Wrote automated xUnit integration tests to validate data integrity across full data pipelines}
+    \resumeItem{Tuned SQL Server queries, stored procedures, and indexes for e-commerce applications.}
+    \resumeItem{Built REST endpoints backed by relational data and wrote integration tests for data access and API behavior.}
 \resumeItemListEnd
-
 \resumeSubHeadingListEnd
 
-%-----------PROJECTS-----------
-\section{DATA WAREHOUSING \& ETL PROJECTS}
+\section{EDUCATION}
 \resumeSubHeadingListStart
-
-\resumeProjectHeading
-{SalesFlow -- Incremental ETL \& Star Schema Warehouse}{\href{https://github.com/Hazem-Yasin/SalesFlow}{github.com/Hazem-Yasin/SalesFlow}}
-\resumeItemListStart
-    \resumeItem{\textbf{Tech Stack:} Python 3, pandas, SQLAlchemy, SQL (SQLite), pytest, GitHub}
-    \resumeItem{Built an ETL pipeline (CSV or REST API source) that cleans, type-casts, deduplicates, and validates records, loading a Kimball star schema (\texttt{fact\_sales}, \texttt{dim\_customer}, \texttt{dim\_product}, \texttt{dim\_date})}
-    \resumeItem{Implemented watermark-based Change Data Capture for incremental loads, an \textbf{SCD Type 2} customer dimension preserving history, and idempotent upserts so reruns never duplicate facts}
-    \resumeItem{Logged rejected rows with reasons to a data-quality table instead of dropping them; covered by 26 automated pytest tests}
-\resumeItemListEnd
-
+\resumeSubheading{Diploma in Full-Stack (.NET) Software Development}{May 2023 -- May 2024}{Meta Classroom Learning Center}{Giza, Egypt}
 \resumeSubHeadingListEnd
-
-%-----------EDUCATION & CERTIFICATIONS-----------
-\section{EDUCATION \& CERTIFICATIONS}
-\resumeSubHeadingListStart
-
-\resumeSubheading
-{Diploma in Full-Stack (.NET) Software Development}{May 2023 -- May 2024}
-{Meta Classroom Learning Center}{6th of October, Giza, Egypt}
-\resumeItemListStart
-    \resumeItem{400+ hours of software engineering, database modeling, REST API architecture, and modern application development}
-\resumeItemListEnd
-
-\resumeSubHeadingListEnd
-
-\vspace{-4pt}
-\begin{itemize}[leftmargin=0.15in, label={}]
-    \item \textbf{Certifications \& Development:} IBM DataStage Essentials (in progress, 2025) $|$ Google Data Engineering Professional Certificate (in progress, Coursera) $|$ .NET Core MVC -- Complete Guide [.NET 8] (Udemy, 2025) $|$ The Complete JavaScript Course (Udemy, 2024)
-\end{itemize}
 
 \end{document}

@@ -326,7 +326,7 @@
                             <div class="erd-field"><span>track_id (FK)</span><span class="field-type">VARCHAR</span></div>
                             <div class="erd-field"><span>format</span><span class="field-type">LaTeX (.tex)</span></div>
                             <div class="erd-field"><span>status</span><span class="field-type">Active ATS</span></div>
-                            <div class="erd-field"><span>page_target</span><span class="field-type">2 Pages (~1.5)</span></div>
+                            <div class="erd-field"><span>page_target</span><span class="field-type">1 page</span></div>
                         </div>
                     </div>
 
@@ -368,7 +368,7 @@
                         <span class="arrow">➔ generates ➔</span>
                         <span class="node" style="border: 1px solid var(--accent-purple);">01_fullstack_developer.tex</span>
                         <span class="arrow">➔ links to ➔</span>
-                        <span class="node" style="border: 1px solid var(--accent-emerald);">QuizBee, AssetDesk, SprintBoard, BulkyBook, Queue Catcher, DiscountRadar360, BreakBaton</span>
+                        <span class="node" style="border: 1px solid var(--accent-emerald);">QuizBee, Queue Catcher, AssetDesk, SprintBoard</span>
                     </div>
 
                     <div class="connection-row">
@@ -376,7 +376,7 @@
                         <span class="arrow">➔ generates ➔</span>
                         <span class="node" style="border: 1px solid var(--accent-purple);">02_backend_developer.tex</span>
                         <span class="arrow">➔ links to ➔</span>
-                        <span class="node" style="border: 1px solid var(--accent-emerald);">AssetDesk, SprintBoard, QuizBee, DiscountRadar360, BulkyBook</span>
+                        <span class="node" style="border: 1px solid var(--accent-emerald);">AssetDesk, OrderStream, QuizBee, DiscountRadar360</span>
                     </div>
 
                     <div class="connection-row">
@@ -384,7 +384,7 @@
                         <span class="arrow">➔ generates ➔</span>
                         <span class="node" style="border: 1px solid var(--accent-purple);">03_data_engineer.tex</span>
                         <span class="arrow">➔ links to ➔</span>
-                        <span class="node" style="border: 1px solid var(--accent-emerald);">SalesFlow ETL (CDC, SCD2), QuizBee Analytics, Query Optimization 25%</span>
+                        <span class="node" style="border: 1px solid var(--accent-emerald);">SalesFlow (incremental ETL, SCD Type 2), QuizBee reporting, SQL Server tuning</span>
                     </div>
 
                     <div class="connection-row">
@@ -392,7 +392,7 @@
                         <span class="arrow">➔ generates ➔</span>
                         <span class="node" style="border: 1px solid var(--accent-purple);">04_it_support_customer_service.tex</span>
                         <span class="arrow">➔ links to ➔</span>
-                        <span class="node" style="border: 1px solid var(--accent-amber);">IBM, Concentrix, Raya CX, Teleconnect, Egylière</span>
+                        <span class="node" style="border: 1px solid var(--accent-amber);">SupportKit, IBM, Concentrix, Raya CX, Teleconnect, Egylière</span>
                     </div>
                 </div>
             </div>
@@ -422,19 +422,19 @@
                             <td><strong class="code-pill">resumes/02_backend_developer.tex</strong></td>
                             <td>Backend Developer (Priority 2)</td>
                             <td><span class="badge badge-green">Active</span></td>
-                            <td>C#, .NET 8, ASP.NET Core Web API, Clean Architecture, EF Core, SQL Server, MySQL, JWT/RBAC, rate limiting, Docker, Nginx, xUnit</td>
+                            <td>C#, ASP.NET Core Web API, EF Core, SQL Server, MySQL, xUnit, RabbitMQ, Redis</td>
                         </tr>
                         <tr>
                             <td><strong class="code-pill">resumes/03_data_engineer.tex</strong></td>
                             <td>Data Engineer (Priority 3)</td>
                             <td><span class="badge badge-green">Active</span></td>
-                            <td>T-SQL, SQL Server 2022, Azure SQL, MySQL 8, Python, ETL/CDC, Star Schema, SCD Type 2, Query Optimization (25%), Azure, Bicep</td>
+                            <td>Python, SQL, incremental ETL, SQLite, star schema, SCD Type 2, pytest</td>
                         </tr>
                         <tr>
                             <td><strong class="code-pill">resumes/04_it_support_customer_service.tex</strong></td>
                             <td>IT Support, Tech Support &amp; Customer Service (Priority 4)</td>
                             <td><span class="badge badge-green">Active</span></td>
-                            <td>8+ Years Support Ops, 95% CSAT, AHT/SLA, Lenovo Diagnostics, Device Manager, Windows Event Viewer, IBM, Concentrix, Raya CX, Egylière</td>
+                            <td>L1 support, 95% CSAT, ServiceNow, CRM, Windows diagnostics, PowerShell, SQL and REST APIs</td>
                         </tr>
                     </tbody>
                 </table>
@@ -460,55 +460,55 @@
                             <td><span class="badge badge-blue">IBM Internal</span></td>
                             <td>ASP.NET Core 8 Web API, Angular 20, SQL Server, Docker, SendGrid</td>
                             <td>Role-gated quiz engine (Taker/Maker/Admin), automated grading, 12 PDF certificate templates, real-time analytics</td>
-                            <td>All Tracks</td>
+                            <td>01_fullstack_developer, 02_backend_developer, 03_data_engineer</td>
                         </tr>
                         <tr>
                             <td><strong>BreakBaton</strong></td>
                             <td><span class="badge badge-blue">IBM Internal</span></td>
                             <td>.NET Core, Role-based access, Cooldown logic</td>
                             <td>Break scheduling platform with cooldown timers ensuring fair shift break distribution and zero queue coverage gaps</td>
-                            <td>04_it_support_customer_service, 01_fullstack_developer</td>
+                            <td>Reference only</td>
                         </tr>
                         <tr>
                             <td><strong>DiscountRadar360</strong></td>
                             <td><span class="badge badge-blue">IBM Internal</span></td>
                             <td>.NET Web API, .NET MAUI, Alert Engine</td>
                             <td>Smart notification engine delivering location- and time-triggered company discount alerts to employees</td>
-                            <td>01_fullstack_developer, 04_it_support_customer_service</td>
+                            <td>02_backend_developer</td>
                         </tr>
                         <tr>
                             <td><strong>Queue Catcher</strong></td>
                             <td><span class="badge badge-blue">IBM Internal</span></td>
                             <td>Chrome Extension API, Slack Webhook API, JavaScript, PowerShell</td>
-                            <td>Monitors queue volume surges in real-time, fires Slack webhook alerts to 15+ agents, cut team delay by 40%</td>
-                            <td>01_fullstack_developer, 03_data_engineer, 04_it_support_customer_service</td>
+                            <td>Monitors queue volume surges in real-time, fires Slack alerts to support agents</td>
+                            <td>01_fullstack_developer</td>
                         </tr>
                         <tr>
                             <td><strong>AssetDesk</strong></td>
                             <td><span class="badge badge-green">GitHub Public</span></td>
                             <td>C#, .NET 8, React, TypeScript, MySQL 8, AWS S3, Docker, GitHub Actions</td>
-                            <td>Optimistic concurrency (HTTP 409 UI flow), rate-limiting, cloud S3 abstraction, 52 API integration tests + 8 React tests</td>
-                            <td>01_fullstack_developer, 02_backend_developer, 03_data_engineer</td>
+                            <td>Optimistic concurrency (HTTP 409 UI flow), rate-limiting, cloud S3 abstraction, 52 automated API tests and 8 React tests</td>
+                            <td>01_fullstack_developer, 02_backend_developer</td>
                         </tr>
                         <tr>
                             <td><strong>SprintBoard</strong></td>
                             <td><span class="badge badge-green">GitHub Public</span></td>
                             <td>C#, .NET 8, SQL Server / Azure SQL / MySQL, jQuery, Knockout.js, Azure DevOps, Bicep</td>
                             <td>Kanban drag-and-drop lifecycle, state machine validation, multi-stage Azure DevOps pipeline, Bicep IaC templates</td>
-                            <td>01_fullstack_developer, 02_backend_developer</td>
+                            <td>01_fullstack_developer</td>
                         </tr>
                         <tr>
                             <td><strong>OrderStream</strong></td>
                             <td><span class="badge badge-green">GitHub Public</span></td>
                             <td>.NET 8, ASP.NET Core, Worker Service, RabbitMQ, Redis, EF Core, Docker Compose</td>
-                            <td>Event-driven orders: publisher confirms, dead-letter queue, idempotent consumer, Redis cache-aside, 13 xUnit tests</td>
-                            <td>01_fullstack_developer, 02_backend_developer</td>
+                            <td>Event-driven orders: publisher confirms, dead-letter queue, idempotent consumer, Redis cache-aside, 13 xUnit tests with broker and cache fakes</td>
+                            <td>02_backend_developer</td>
                         </tr>
                         <tr>
                             <td><strong>SalesFlow</strong></td>
                             <td><span class="badge badge-green">GitHub Public</span></td>
                             <td>Python, pandas, SQLAlchemy, SQLite, pytest</td>
-                            <td>Incremental ETL: CDC watermark, star schema, SCD Type 2, idempotent upserts, data-quality reject log, 26 tests</td>
+                            <td>Incremental ETL: updated-at watermark, star schema, SCD Type 2, idempotent upserts, data-quality reject log, 26 tests</td>
                             <td>03_data_engineer</td>
                         </tr>
                         <tr>
@@ -538,7 +538,7 @@
                         <tr>
                             <th>Company</th>
                             <th>Tenure</th>
-                            <th>Domain Tailored Roles</th>
+                            <th>Roles</th>
                             <th>Key Highlights & Metrics</th>
                         </tr>
                     </thead>
@@ -546,14 +546,14 @@
                         <tr>
                             <td><strong>IBM</strong></td>
                             <td>Sep 2024 – Present</td>
-                            <td>Full-Stack Developer / Data Specialist / Technical Support Specialist</td>
-                            <td>Resolving 100+ Lenovo enterprise cases monthly with 95% CSAT; built QuizBee, Queue Catcher, BreakBaton, DiscountRadar360; KB articles cut 25% repeat tickets.</td>
+                            <td>Technical Support Specialist</td>
+                            <td>Resolving 100+ Lenovo enterprise cases monthly with 95% CSAT; built QuizBee, Queue Catcher, BreakBaton, DiscountRadar360; wrote knowledge-base articles.</td>
                         </tr>
                         <tr>
                             <td><strong>Smartly Techs</strong></td>
                             <td>Jun 2024 – Jul 2024</td>
-                            <td>Backend .NET Developer Intern / Software Developer Intern</td>
-                            <td>NopCommerce custom plugins for 10,000+ users, RESTful APIs with JWT, optimized SQL Server queries by 25%, xUnit testing.</td>
+                            <td>Backend .NET Developer Intern</td>
+                            <td>nopCommerce plugins, REST APIs with JWT, SQL Server query tuning, and xUnit testing.</td>
                         </tr>
                         <tr>
                             <td><strong>Concentrix</strong></td>
@@ -621,7 +621,7 @@
                         </tr>
                         <tr>
                             <td>Data Engineering</td>
-                            <td>Python, ETL/CDC, Star Schema</td>
+                            <td>Python, incremental ETL, star schema</td>
                             <td>—</td>
                             <td><span class="badge badge-green">Core</span></td>
                             <td>—</td>

@@ -42,7 +42,7 @@
 %----------HEADING----------
 \begin{center}
     \textbf{\Huge Hazem Yasin} \\ \vspace{4pt}
-    Backend Software Engineer $|$ .NET 8, REST APIs \& SQL Databases \\ \vspace{6pt}
+    Backend Developer $|$ C\#, ASP.NET Core \& SQL \\ \vspace{6pt}
     +20 106 802 3545 $|$
     \href{mailto:hazem.yasin.1416@gmail.com}{hazem.yasin.1416@gmail.com} $|$
     Giza, Egypt $|$
@@ -50,105 +50,53 @@
     \href{https://github.com/Hazem-Yasin}{github.com/Hazem-Yasin}
 \end{center}
 
-%-----------SUMMARY-----------
 \section{SUMMARY}
-Backend Software Engineer specializing in C\#, .NET 8, ASP.NET Core Web API, and relational database architecture (SQL Server, MySQL, Azure SQL). Experience designing RESTful services, implementing Clean Architecture and Repository/Unit of Work patterns, optimizing database queries by 25\%, and securing endpoints with JWT/2FA. Experienced in building enterprise notification engines, Docker containerization, asynchronous data processing, Linux + Neovim development, and automated CI/CD workflows.
+C\# and ASP.NET Core developer focused on REST APIs, relational data, and integration testing. Built internal tools at IBM and e-commerce APIs during a .NET internship.
 
-%-----------SKILLS-----------
 \section{TECHNICAL SKILLS}
-\begin{itemize}[leftmargin=0.15in, label={}]
-    \item \textbf{Backend \& Frameworks:} C\#, .NET 8 / .NET Core, ASP.NET Core Web API, ASP.NET MVC, .NET MAUI, LINQ, Async/Await, Background Services (Worker Service)
-    \item \textbf{Architecture \& Design Patterns:} Clean Architecture, SOLID Principles, Repository \& Unit of Work, Dependency Injection, RESTful API Design, Event-Driven Messaging, Idempotent Consumers, Cache-Aside
-    \item \textbf{Messaging \& Caching:} RabbitMQ (exchanges, durable queues, publisher confirms, acks, dead-letter queues), Redis (cache-aside, TTL, invalidation)
-    \item \textbf{Database \& ORM:} SQL Server 2022, Azure SQL Database, MySQL 8, Entity Framework Core (Code-First), ADO.NET, Stored Procedures, Index Tuning, Query Execution Optimization
-    \item \textbf{Security \& Middleware:} JWT Authentication, Role-Based Access Control (RBAC), Two-Factor Authentication (OTP), API Rate Limiting, Custom Exception Middleware
-    \item \textbf{DevOps, Cloud \& Tools:} Docker, Docker Compose, Nginx, Azure App Service, AWS S3, GitHub Enterprise, Azure DevOps, Git, Postman, Swagger/OpenAPI, Linux + Neovim, Python, PowerShell
-    \item \textbf{Testing:} xUnit, Moq, Integration Testing, Test-Driven Development (TDD)
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt]
+    \item \textbf{Backend:} C\#, ASP.NET Core Web API, REST, EF Core, async/await, background workers, JWT, role-based access control, OpenAPI
+    \item \textbf{Data:} SQL Server, Azure SQL, MySQL, schema migrations, stored procedures, index and query tuning
+    \item \textbf{Testing \& Deployment:} xUnit, integration testing, Docker Compose, Nginx, Azure DevOps, GitHub Actions
+    \item \textbf{Portfolio Messaging \& Caching:} RabbitMQ (publisher confirms, acknowledgments, dead-lettering), Redis (cache-aside)
 \end{itemize}
 
-%-----------EXPERIENCE-----------
 \section{PROFESSIONAL EXPERIENCE}
 \resumeSubHeadingListStart
-
-\resumeSubheading
-{Software Developer \& Technical Specialist}{Sep 2024 -- Present}
-{IBM}{Giza, Egypt}
+\resumeSubheading{Technical Support Specialist}{Sep 2024 -- Present}{IBM}{Giza, Egypt}
 \resumeItemListStart
-    \resumeItem{Engineered backend RESTful services for \textbf{QuizBee}, an internal evaluation platform with ASP.NET Core Web API (.NET 8), EF Core, and SQL Server, featuring automated grading and role-based access control}
-    \resumeItem{Architected \textbf{DiscountRadar360}, a smart notification backend utilizing ASP.NET Core Web API delivering location- and time-triggered alert dispatches to employees}
-    \resumeItem{Built \textbf{Queue Catcher}, an automated real-time event dispatcher alerting team members via Slack webhooks, cutting operational response lag by \textbf{40\%}}
-    \resumeItem{Implemented custom middleware for authentication, logging, and global error handling, ensuring resilient API performance}
-    \resumeItem{Built data access layers with EF Core (code-first migrations) and asynchronous LINQ queries}
-    \resumeItem{Containerized the QuizBee backend with Docker multi-stage builds, Docker Compose, and an Nginx reverse proxy}
+    \resumeItem{Built QuizBee's ASP.NET Core API and EF Core data layer for automated assessment grading and role-based access; used SQL Server and code-first migrations.}
+    \resumeItem{Implemented API logging and centralized error handling; packaged the application with Docker Compose and Nginx.}
+    \resumeItem{Built DiscountRadar360's notification API for location- and time-based employee alerts.}
 \resumeItemListEnd
 
-\resumeSubheading
-{Backend .NET Developer Intern}{Jun 2024 -- Jul 2024}
-{Smartly Techs}{Cairo, Egypt}
+\resumeSubheading{Backend .NET Developer Intern}{Jun 2024 -- Jul 2024}{Smartly Techs}{Cairo, Egypt}
 \resumeItemListStart
-    \resumeItem{Developed full-lifecycle CRUD RESTful APIs and custom plugins on NopCommerce (.NET Core) serving 10,000+ active users}
-    \resumeItem{Engineered end-to-end data flows from relational database schemas through business logic layers to controller endpoints}
-    \resumeItem{Optimized complex SQL Server stored procedures and database schemas, improving query execution performance by \textbf{25\%}}
-    \resumeItem{Enforced security policies by integrating JWT token validation and role-based authorization filters}
-    \resumeItem{Authored comprehensive xUnit integration and unit tests covering domain business logic and API endpoints}
+    \resumeItem{Developed nopCommerce plugins and REST endpoints with JWT authorization. Tuned SQL Server stored procedures and indexes and wrote xUnit tests for APIs and business logic.}
 \resumeItemListEnd
-
 \resumeSubHeadingListEnd
 
-%-----------PROJECTS-----------
-\section{KEY BACKEND PROJECTS}
+\section{SELECTED BACKEND PROJECTS}
 \resumeSubHeadingListStart
-
-\resumeProjectHeading
-{OrderStream -- Event-Driven Order Processing (RabbitMQ \& Redis)}{\href{https://github.com/Hazem-Yasin/OrderStream}{github.com/Hazem-Yasin/OrderStream}}
+\resumeProjectHeading{AssetDesk -- Asset Management API}{\href{https://github.com/Hazem-Yasin/AssetDesk}{GitHub: AssetDesk}}
 \resumeItemListStart
-    \resumeItem{\textbf{Stack:} C\#, ASP.NET Core Web API (.NET 8), Worker Service, RabbitMQ, Redis, EF Core, Docker Compose, xUnit}
-    \resumeItem{Built an API that persists orders and publishes events to RabbitMQ (durable queues, publisher confirms), consumed by a background worker with manual acks, prefetch limits, and a dead-letter queue for failed messages}
-    \resumeItem{Implemented an idempotent consumer for at-least-once delivery and Redis cache-aside reads with TTL and invalidation; covered by 13 xUnit tests}
+    \resumeItem{Implemented optimistic concurrency with HTTP 409 responses, rate limiting, and S3 attachment storage in an ASP.NET Core (.NET 8) API backed by EF Core and MySQL.}
+    \resumeItem{Added 52 xUnit tests covering domain logic, services, and HTTP behavior; ran the suite against MySQL in GitHub Actions.}
 \resumeItemListEnd
 
-
-\resumeProjectHeading
-{AssetDesk -- Layered Backend REST API \& Integration Engine}{\href{https://github.com/Hazem-Yasin/AssetDesk}{github.com/Hazem-Yasin/AssetDesk}}
+\resumeProjectHeading{OrderStream -- Asynchronous Order Processing}{\href{https://github.com/Hazem-Yasin/OrderStream}{GitHub: OrderStream}}
 \resumeItemListStart
-    \resumeItem{\textbf{Tech Stack:} C\#, ASP.NET Core Web API (.NET 8), EF Core, MySQL 8, AWS S3, Docker, xUnit}
-    \resumeItem{Built a decoupled, layered backend with business logic layer abstraction, optimistic concurrency control (HTTP 409), and IP-based rate limiting}
-    \resumeItem{Designed and executed 52 automated backend integration tests validating API endpoints against real MySQL instances in CI}
+    \resumeItem{Implemented a .NET 8 API and worker with RabbitMQ publisher confirms, dead-lettering, idempotent processing, and Redis cache-aside reads.}
+    \resumeItem{Added 13 xUnit tests for API and worker behavior using broker and cache fakes.}
 \resumeItemListEnd
-
-\resumeProjectHeading
-{SprintBoard -- Agile Lifecycle API \& Multi-Database Engine}{\href{https://github.com/Hazem-Yasin/SprintBoard}{github.com/Hazem-Yasin/SprintBoard}}
-\resumeItemListStart
-    \resumeItem{\textbf{Tech Stack:} C\#, ASP.NET Core Web API (.NET 8), EF Core, SQL Server / Azure SQL / MySQL, Azure DevOps, xUnit}
-    \resumeItem{Engineered backend sprint lifecycle state-machine enforcing domain invariants across sprints, tasks, and velocity metrics}
-    \resumeItem{Implemented runtime multi-provider database switching (SQL Server and MySQL) with isolated migration pipelines}
-\resumeItemListEnd
-
-\resumeProjectHeading
-{BulkyBook -- Full-Stack E-Commerce Platform}{ASP.NET Core MVC, Azure, SQL Server, Stripe}
-\resumeItemListStart
-    \resumeItem{Built an e-commerce platform with shopping cart, order management, Identity authentication, Stripe payments, and SendGrid email notifications}
-    \resumeItem{Deployed to \textbf{Microsoft Azure} with automated CI/CD and EF Core migrations; applied Repository and Unit of Work patterns}
-\resumeItemListEnd
-
 \resumeSubHeadingListEnd
 
-%-----------EDUCATION & TRAINING-----------
-\section{EDUCATION \& PROFESSIONAL DEVELOPMENT}
+\section{EDUCATION \& COURSEWORK}
 \resumeSubHeadingListStart
-
-\resumeSubheading
-{Diploma in Full-Stack (.NET) Software Development}{May 2023 -- May 2024}
-{Meta Classroom Learning Center}{6th of October, Giza, Egypt}
-\resumeItemListStart
-    \resumeItem{400+ hours of software engineering, Clean Architecture, REST API design, database modeling, and modern web frameworks}
-\resumeItemListEnd
-
+\resumeSubheading{Diploma in Full-Stack (.NET) Software Development}{May 2023 -- May 2024}{Meta Classroom Learning Center}{Giza, Egypt}
 \resumeSubHeadingListEnd
-
-\vspace{-4pt}
 \begin{itemize}[leftmargin=0.15in, label={}]
-    \item \textbf{Certifications:} .NET Core MVC -- Complete Guide [.NET 8 E-Commerce] (Udemy, 2025) $|$ The Complete JavaScript Course (Udemy, 2024) $|$ The Web Developer Bootcamp (Udemy, 2024)
+    \item \textbf{Coursework:} .NET Core MVC (.NET 8 E-Commerce), Udemy (2025)
 \end{itemize}
 
 \end{document}

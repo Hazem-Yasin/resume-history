@@ -26,7 +26,7 @@ erDiagram
     RESUME_TEMPLATE {
         string file_name PK "01_fullstack_developer.tex | 02_backend_developer.tex | 03_data_engineer.tex | 04_it_support_customer_service.tex"
         string track_id FK "Career Track"
-        string layout "Clean ATS LaTeX (currently ~1.5 pages)"
+        string layout "Single-page LaTeX"
     }
 
     WORK_EXPERIENCE {
@@ -54,9 +54,9 @@ erDiagram
 
 * **[`resume_studio.html`](resume_studio.html)** — **Live Overleaf-Style Resume Studio & Compiler:**
   * **Interactive LaTeX Editor:** Line numbers, syntax-aware live editing, undo/redo, auto-recompiling.
-  * **Real-Time Live Sheet Preview:** High-fidelity Latin Modern / Computer Modern typesetting, exact Letter margins (0.45in), section titlerules, and bullet alignments matching pdflatex.
+  * **Real-Time Live Sheet Preview:** HTML approximation of the LaTeX layout. Use the compiled PDFs linked on the landing page for final formatting and page count.
   * **Export & Print Tools:** One-click "Copy LaTeX Code" (to paste into chats for quick modifications), "Download .tex", and "Print / Save as PDF".
-  * Preloaded with the 4 active resumes (in `resumes/`) in a single dropdown. The LaTeX is embedded in the page, so re-sync it if you edit a `.tex` file.
+  * Preloaded with the 4 active resumes (in `resumes/`) in a single dropdown. After editing a `.tex` file, run `node scripts/sync-studio.cjs` and `powershell -ExecutionPolicy Bypass -File scripts/build-pdfs.ps1` to refresh the embedded sources and downloadable PDFs.
 * **[`resume_erd_reference.html`](resume_erd_reference.html)** — **Interactive Visual ERD & Knowledge Matrix:**
   * Interactive database schema cards, entity flows, and searchable tables for projects, companies, and skills.
 
@@ -66,21 +66,23 @@ erDiagram
 
 | Template File | Target Track | Core Tech / Focus | Highlighted Projects & Experience |
 |---|---|---|---|
-| [`resumes/01_fullstack_developer.tex`](resumes/01_fullstack_developer.tex) | **Full-Stack Developer** (Priority 1) | C#, .NET 8, ASP.NET Core Web API, Clean Architecture, Angular 20 (Signals, RxJS), React 18 (TypeScript), SQL Server, MySQL, EF Core, JWT/RBAC, Docker, Nginx, Azure, AWS S3, GitHub Actions, Azure DevOps, Bicep | `QuizBee`, `Queue Catcher`, `DiscountRadar360`, `BreakBaton`, `OrderStream`, `AssetDesk`, `SprintBoard`, `BulkyBook`, Smartly Techs |
-| [`resumes/02_backend_developer.tex`](resumes/02_backend_developer.tex) | **Backend Developer** (Priority 2) | C#, .NET 8, ASP.NET Core Web API, Clean Architecture, EF Core, SQL Server, MySQL, JWT/RBAC, rate limiting, Docker, Nginx, xUnit | `OrderStream` (RabbitMQ, Redis), `AssetDesk` (optimistic concurrency, 52 integration tests), `SprintBoard` (state machine, multi-DB), `QuizBee`, `DiscountRadar360`, `BulkyBook`, Smartly Techs |
-| [`resumes/03_data_engineer.tex`](resumes/03_data_engineer.tex) | **Data Engineer** (Priority 3) | Python (pandas, SQLAlchemy), T-SQL, SQL Server 2022, Azure SQL, MySQL 8, Star Schema, SCD Type 2, CDC, Azure, Bicep, PowerShell | `SalesFlow` (ETL, CDC watermark, Star Schema, SCD Type 2), `QuizBee` (Analytics), Smartly Techs (25% Query Optimization) |
-| [`resumes/04_it_support_customer_service.tex`](resumes/04_it_support_customer_service.tex) | **IT Support, Tech Support & Customer Service** (Priority 3) | Enterprise L1 Support, Lenovo Diagnostics, Device Manager, Windows Event Viewer, BSOD Diagnostics, CSAT (95%), SLAs, KB authoring | IBM (Lenovo Enterprise Support), `SupportKit` (PowerShell triage), `Queue Catcher`, `QuizBee`, `BreakBaton`, `DiscountRadar360`, Concentrix, Raya CX, Teleconnect, Egylière (8+ yrs) |
+| [`resumes/01_fullstack_developer.tex`](resumes/01_fullstack_developer.tex) | **Full-Stack Developer** (Priority 1) | C#, ASP.NET Core, Angular, React, SQL Server, MySQL, Docker, CI/CD | `QuizBee`, `Queue Catcher`, `AssetDesk`, `SprintBoard` |
+| [`resumes/02_backend_developer.tex`](resumes/02_backend_developer.tex) | **Backend Developer** (Priority 2) | C#, ASP.NET Core, EF Core, SQL, xUnit, RabbitMQ, Redis | `AssetDesk`, `OrderStream`, `QuizBee`, `DiscountRadar360` |
+| [`resumes/03_data_engineer.tex`](resumes/03_data_engineer.tex) | **Data Engineer** (Priority 3) | Python, SQL, incremental ETL, star schema, SCD Type 2, data quality | `SalesFlow`, QuizBee reporting, SQL Server tuning |
+| [`resumes/04_it_support_customer_service.tex`](resumes/04_it_support_customer_service.tex) | **IT Support & Customer Service** (Priority 4) | L1 support, ServiceNow, CRM, Windows diagnostics, PowerShell | `SupportKit`, IBM, Concentrix, Raya CX, Teleconnect, Egylière |
 
 > **Archive:** the previous six tracks (backend, cloud/devops, game dev, plus older full-stack/data/customer-service versions) are kept in [`archive/`](archive/) and in git history. The game-dev (Unity/Maya/Blender) content only exists there.
 
 ---
+
+**Support applications:** For customer service, lead with English/Arabic, CRM, and multichannel support. For application support, lead with incident triage, logs, escalation, and demonstrated SQL/API tooling. Use the same source as a base for both.
 
 ## 3.1 Portfolio Repositories (built from the Egypt market gap analysis)
 
 | Repo | Fills this gap | Stack | Verified by |
 |---|---|---|---|
 | [OrderStream](https://github.com/Hazem-Yasin/OrderStream) | Message queues (RabbitMQ), Redis caching, async/event-driven design | .NET 8, ASP.NET Core, Worker Service, RabbitMQ, Redis, EF Core, Docker Compose | 13 xUnit tests (fakes for broker/cache); Docker stack not run end to end |
-| [SalesFlow](https://github.com/Hazem-Yasin/SalesFlow) | A real, public ETL/warehouse project (CDC, SCD2, data quality) | Python, pandas, SQLAlchemy, SQLite | 26 pytest tests + sample run |
+| [SalesFlow](https://github.com/Hazem-Yasin/SalesFlow) | Watermark-based incremental ETL, SCD Type 2, and data quality | Python, pandas, SQLAlchemy, SQLite | 26 pytest tests + sample run |
 | [SupportKit](https://github.com/Hazem-Yasin/SupportKit) | Hands-on PowerShell/Windows diagnostics for IT support | PowerShell 5.1, CIM/WMI, Event Log | 8 Pester tests + live run |
 
 **Still not covered (do not claim on resumes until built/learned):** Kafka, Spark, Airflow, Azure Data Factory/Databricks, Kubernetes/OpenShift, Active Directory / Microsoft 365 / Intune administration, ITIL, CompTIA/Microsoft certifications.
@@ -90,7 +92,7 @@ erDiagram
 ## 4. Work Experience Master Database
 
 ### 4.1 IBM (Sep 2024 – Present, Giza, Egypt · On-site)
-* **Domain Roles:** Technical Support Specialist / Software Developer & Technical Specialist
+* **Role:** Technical Support Specialist (also built internal tools)
 * **Primary L1 Responsibilities:**
   * Support enterprise clients globally for Lenovo devices (ThinkPad, ThinkCentre, ThinkStation).
   * Resolve complex hardware and software issues using **Lenovo Diagnostics**, **Device Manager**, and **Windows Event Viewer**.
@@ -130,9 +132,7 @@ erDiagram
 2. **Autodesk Maya & 3D Art Specialization** (Feb 2020 – Apr 2021)
    * *Russian Cultural Center (Cairo, Egypt)*
    * Coursework in 3D modeling, asset pipelines, topology, UV unwrapping, and animation in Autodesk Maya and Blender.
-3. **Professional Certifications:**
-   * *IBM DataStage Essentials* (in progress, 2025)
-   * *Google Data Engineering Professional Certificate* (in progress, Coursera)
+3. **Coursework:**
    * *.NET Core MVC -- Complete Guide [.NET 8 E-Commerce]* (Udemy, Bhrugen Patel, 2025)
    * *The Complete JavaScript Course: Zero to Expert* (Udemy, Jonas Schmedtmann, 2024)
    * *The Web Developer Bootcamp* (Udemy, Colt Steele, 2024)
