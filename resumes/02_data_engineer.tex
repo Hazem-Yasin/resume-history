@@ -1,0 +1,137 @@
+﻿\documentclass[letterpaper,10pt]{article}
+\usepackage{cmap}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage[top=0.45in, bottom=0.45in, left=0.6in, right=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{empty}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\titlerule \vspace{-3pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item #1
+}
+\newcommand{\resumeSubheading}[4]{
+  \item
+  \textbf{#1} \hfill \textbf{#2} \\
+  \textit{#3} \hfill \textit{#4}
+}
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+  \textbf{#1} \hfill \textit{#2}
+}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}, itemsep=3.5pt, parsep=0pt, topsep=2.5pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, itemsep=1.2pt, parsep=0pt, topsep=1.5pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{1pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge Hazem Yasin} \\ \vspace{4pt}
+    Data Systems \& Integration Engineer $|$ ETL, Data Warehousing \& BI \\ \vspace{6pt}
+    +20 106 802 3545 $|$
+    \href{mailto:hazem.yasin.1416@gmail.com}{hazem.yasin.1416@gmail.com} $|$
+    Giza, Egypt $|$
+    \href{https://linkedin.com/in/hazem-ya-sin}{linkedin.com/in/hazem-ya-sin} $|$
+    \href{https://github.com/Hazem-Yasin}{github.com/Hazem-Yasin}
+\end{center}
+
+%-----------SUMMARY-----------
+\section{SUMMARY}
+Data Systems and Integration Engineer with a strong foundation in backend software engineering (.NET 8, C\#, Python, SQL Server) and practical expertise designing ETL/ELT pipelines, dimensional data models, and business intelligence solutions. Experienced in extracting data from REST APIs and OLTP systems, applying multi-stage transformations (CDC, SCD Type 2, data validation), and loading clean datasets into data marts and warehouses. Demonstrated impact improving database query performance by 25\% and reducing ETL pipeline execution times by 60\%.
+
+%-----------SKILLS-----------
+\section{TECHNICAL SKILLS}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \item \textbf{Data Integration \& ETL/ELT:} End-to-End Pipeline Design, Extract--Transform--Load (ETL), Incremental \& Full Loads, Change Data Capture (CDC), Slowly Changing Dimensions (SCD Type 1 \& 2), Data Cleansing \& Mapping Rules, IBM DataStage Concepts
+    \item \textbf{Data Warehousing \& BI:} Dimensional Modeling (Kimball Methodology), Star Schema, Snowflake Schema, Fact \& Dimension Tables, Data Marts, Power BI Dashboards, Data Integrity Verification
+    \item \textbf{Databases \& Querying:} Microsoft SQL Server (2019/2022), Azure SQL Database, MySQL 8, PostgreSQL, T-SQL (Stored Procedures, Index Tuning, Execution Plans, Window Functions, CTEs), EF Core Migrations
+    \item \textbf{Languages \& Frameworks:} Python (pandas, NumPy, SQLAlchemy, requests), C\# (.NET 8 / .NET Core), ASP.NET Core Web API, Entity Framework Core, TypeScript, JavaScript
+    \item \textbf{Cloud, DevOps \& Tools:} Microsoft Azure (Azure SQL, App Service), AWS (S3, CloudFormation), Docker, Docker Compose, GitHub Actions, Azure DevOps Pipelines, Bicep (IaC), PowerShell, Linux + Neovim, Git, SSMS, Postman, Swagger
+\end{itemize}
+
+%-----------EXPERIENCE-----------
+\section{PROFESSIONAL EXPERIENCE}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Data \& Systems Technical Specialist}{Sep 2024 -- Present}
+{IBM}{Giza, Egypt}
+\resumeItemListStart
+    \resumeItem{Design and implement internal data pipelines in Python and SQL Server, extracting, transforming, and loading operational assessment data into reporting data marts supporting IBM Consulting teams}
+    \resumeItem{Modeled star-schema-aligned data structures with fact tables for quiz submissions and dimension tables for departments, users, and time for \textbf{QuizBee}}
+    \resumeItem{Built \textbf{Queue Catcher}, an automated real-time stream monitor tracking IBM Pulse queue indicators and dispatching Slack webhook alerts, cutting team response latency by \textbf{40\%}}
+    \resumeItem{Developed RESTful data endpoints enabling seamless ingestion and data exchange between transactional systems and BI reporting consumers}
+    \resumeItem{Containerized the QuizBee SQL Server and API stack with Docker Compose and automated database migrations on startup, removing manual provisioning steps}
+    \resumeItem{Authored technical documentation and knowledge base guides that reduced recurring support issues by \textbf{25\%}}
+\resumeItemListEnd
+
+\resumeSubheading
+{Backend \& Database Developer Intern}{Jun 2024 -- Jul 2024}
+{Smartly Techs}{Cairo, Egypt}
+\resumeItemListStart
+    \resumeItem{Optimized complex SQL Server database schemas, stored procedures, and indexing strategies, improving query execution performance by \textbf{25\%} across high-volume e-commerce platforms}
+    \resumeItem{Built secure RESTful APIs acting as data integration endpoints between client applications and backend data stores}
+    \resumeItem{Implemented data access layers utilizing Repository and Unit of Work patterns, maintaining clean separation between integration logic and business rules}
+    \resumeItem{Wrote automated xUnit integration tests to validate data integrity across full data pipelines}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{DATA WAREHOUSING \& ETL PROJECTS}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{SalesFlow -- End-to-End ETL Pipeline \& Data Warehouse}{Python, SQL Server, pandas}
+\resumeItemListStart
+    \resumeItem{\textbf{Tech Stack:} Python 3, pandas, requests, SQL Server 2022, SQLAlchemy, Stored Procedures, Power BI}
+    \resumeItem{Engineered an automated ETL pipeline extracting sales transactions from public REST APIs, applying multi-stage transformations (type casting, null handling, deduplication, business rule validation), and loading clean records into a SQL Server data warehouse}
+    \resumeItem{Modeled a Kimball star schema warehouse with central \texttt{fact\_sales} and dimension tables (\texttt{dim\_customer}, \texttt{dim\_product}, \texttt{dim\_region}, \texttt{dim\_date})}
+    \resumeItem{Implemented watermark-based Change Data Capture (CDC) for incremental loads, reducing pipeline runtime by \textbf{60\%} on subsequent executions, and built a Power BI reporting dashboard exposing revenue trends and regional KPIs}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{HR Analytics Data Mart -- Dimensional Modeling \& BI Integration}{SQL Server, Python, Power BI}
+\resumeItemListStart
+    \resumeItem{\textbf{Tech Stack:} Python 3, pandas, SQL Server 2022, SCD Type 2, Data Quality Rules, Power BI}
+    \resumeItem{Designed a subject-oriented HR data mart extracting employee, attendance, and performance records from OLTP data sources}
+    \resumeItem{Applied \textbf{SCD Type 2 (Slowly Changing Dimensions)} on \texttt{dim\_employee} to preserve historical tracking of department transfers and promotions for accurate point-in-time reporting}
+    \resumeItem{Built data quality validation rules enforcing referential integrity and built Power BI dashboards tracking headcount and attrition trends}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------EDUCATION & CERTIFICATIONS-----------
+\section{EDUCATION \& CERTIFICATIONS}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+{Diploma in Full-Stack (.NET) Software Development}{May 2023 -- May 2024}
+{Meta Classroom Learning Center}{6th of October, Giza, Egypt}
+\resumeItemListStart
+    \resumeItem{400+ hours of software engineering, database modeling, REST API architecture, and modern application development}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\vspace{-4pt}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \item \textbf{Certifications \& Development:} IBM DataStage Essentials (in progress, 2025) $|$ Google Data Engineering Professional Certificate (in progress, Coursera) $|$ .NET Core MVC -- Complete Guide [.NET 8] (Udemy, 2025) $|$ The Complete JavaScript Course (Udemy, 2024)
+\end{itemize}
+
+\end{document}
