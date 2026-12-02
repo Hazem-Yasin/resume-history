@@ -478,6 +478,7 @@ Full-Stack Software Engineer with 2+ years of experience designing and shipping 
     \\item \\textbf{Security:} JWT Authentication, Role-Based Access Control (RBAC), 2FA/OTP, API Rate Limiting, Custom Exception Middleware
     \\item \\textbf{Databases \\& ORM:} SQL Server 2022, Azure SQL, MySQL 8, Entity Framework Core (Code-First, Migrations), Stored Procedures, Index Tuning, Query Optimization
     \\item \\textbf{Cloud \\& DevOps:} Microsoft Azure (App Service, Azure SQL), AWS (S3, CloudFormation), Docker, Docker Compose, Nginx, GitHub Actions, Azure DevOps Pipelines, Bicep (IaC)
+    \\item \\textbf{Messaging \\& Caching:} RabbitMQ (queues, acks, dead-letter), Redis (cache-aside)
     \\item \\textbf{Testing \\& Tools:} xUnit, Moq, Vitest, Integration Testing, TDD, Postman, Swagger/OpenAPI, Git, GitHub Enterprise, Agile/Scrum, Linux + Neovim, Python, PowerShell
 \\end{itemize}
 
@@ -520,6 +521,14 @@ Full-Stack Software Engineer with 2+ years of experience designing and shipping 
     \\resumeItem{Built a layered full-stack app with optimistic concurrency conflict resolution (HTTP 409), IP-based rate limiting, and AWS S3 attachment storage}
     \\resumeItem{Wrote 52 integration tests run against transient MySQL service containers in a GitHub Actions CI pipeline}
 \\resumeItemListEnd
+\\resumeProjectHeading
+{OrderStream -- Event-Driven Order Processing}{\\href{https://github.com/Hazem-Yasin/OrderStream}{github.com/Hazem-Yasin/OrderStream}}
+\\resumeItemListStart
+    \\resumeItem{\\textbf{Stack:} ASP.NET Core Web API (.NET 8), Worker Service, RabbitMQ, Redis, EF Core, Docker Compose, xUnit}
+    \\resumeItem{Decoupled order intake from processing with RabbitMQ (publisher confirms, dead-letter queue, idempotent consumer) and Redis cache-aside reads; 13 automated tests}
+\\resumeItemListEnd
+
+
 
 \\resumeProjectHeading
 {SprintBoard -- Agile Lifecycle Kanban Board}{\\href{https://github.com/Hazem-Yasin/SprintBoard}{github.com/Hazem-Yasin/SprintBoard}}
@@ -616,8 +625,9 @@ Backend Software Engineer specializing in C\\#, .NET 8, ASP.NET Core Web API, an
 %-----------SKILLS-----------
 \\section{TECHNICAL SKILLS}
 \\begin{itemize}[leftmargin=0.15in, label={}]
-    \\item \\textbf{Backend \\& Frameworks:} C\\#, .NET 8 / .NET Core, ASP.NET Core Web API, ASP.NET MVC, .NET MAUI, LINQ, Async/Await
-    \\item \\textbf{Architecture \\& Design Patterns:} Clean Architecture, SOLID Principles, Repository \\& Unit of Work, Dependency Injection, RESTful API Design
+    \\item \\textbf{Backend \\& Frameworks:} C\\#, .NET 8 / .NET Core, ASP.NET Core Web API, ASP.NET MVC, .NET MAUI, LINQ, Async/Await, Background Services (Worker Service)
+    \\item \\textbf{Architecture \\& Design Patterns:} Clean Architecture, SOLID Principles, Repository \\& Unit of Work, Dependency Injection, RESTful API Design, Event-Driven Messaging, Idempotent Consumers, Cache-Aside
+    \\item \\textbf{Messaging \\& Caching:} RabbitMQ (exchanges, durable queues, publisher confirms, acks, dead-letter queues), Redis (cache-aside, TTL, invalidation)
     \\item \\textbf{Database \\& ORM:} SQL Server 2022, Azure SQL Database, MySQL 8, Entity Framework Core (Code-First), ADO.NET, Stored Procedures, Index Tuning, Query Execution Optimization
     \\item \\textbf{Security \\& Middleware:} JWT Authentication, Role-Based Access Control (RBAC), Two-Factor Authentication (OTP), API Rate Limiting, Custom Exception Middleware
     \\item \\textbf{DevOps, Cloud \\& Tools:} Docker, Docker Compose, Nginx, Azure App Service, AWS S3, GitHub Enterprise, Azure DevOps, Git, Postman, Swagger/OpenAPI, Linux + Neovim, Python, PowerShell
@@ -656,6 +666,15 @@ Backend Software Engineer specializing in C\\#, .NET 8, ASP.NET Core Web API, an
 %-----------PROJECTS-----------
 \\section{KEY BACKEND PROJECTS}
 \\resumeSubHeadingListStart
+
+\\resumeProjectHeading
+{OrderStream -- Event-Driven Order Processing (RabbitMQ \\& Redis)}{\\href{https://github.com/Hazem-Yasin/OrderStream}{github.com/Hazem-Yasin/OrderStream}}
+\\resumeItemListStart
+    \\resumeItem{\\textbf{Stack:} C\\#, ASP.NET Core Web API (.NET 8), Worker Service, RabbitMQ, Redis, EF Core, Docker Compose, xUnit}
+    \\resumeItem{Built an API that persists orders and publishes events to RabbitMQ (durable queues, publisher confirms), consumed by a background worker with manual acks, prefetch limits, and a dead-letter queue for failed messages}
+    \\resumeItem{Implemented an idempotent consumer for at-least-once delivery and Redis cache-aside reads with TTL and invalidation; covered by 13 xUnit tests}
+\\resumeItemListEnd
+
 
 \\resumeProjectHeading
 {AssetDesk -- Layered Backend REST API \\& Integration Engine}{\\href{https://github.com/Hazem-Yasin/AssetDesk}{github.com/Hazem-Yasin/AssetDesk}}
@@ -755,13 +774,13 @@ Backend Software Engineer specializing in C\\#, .NET 8, ASP.NET Core Web API, an
 
 %-----------SUMMARY-----------
 \\section{SUMMARY}
-Data Systems and Integration Engineer with a strong foundation in backend software engineering (.NET 8, C\\#, Python, SQL Server) and practical expertise designing ETL/ELT pipelines, dimensional data models, and business intelligence solutions. Experienced in extracting data from REST APIs and OLTP systems, applying multi-stage transformations (CDC, SCD Type 2, data validation), and loading clean datasets into data marts and warehouses. Demonstrated impact improving database query performance by 25\\% and reducing ETL pipeline execution times by 60\\%.
+Data Systems and Integration Engineer with a strong foundation in backend software engineering (.NET 8, C\\#, Python, SQL Server) and practical expertise designing ETL/ELT pipelines, dimensional data models, and business intelligence solutions. Experienced in extracting data from REST APIs and OLTP systems, applying multi-stage transformations (CDC, SCD Type 2, data validation), and loading clean datasets into data marts and warehouses. Improved SQL Server query performance by 25\\% during a backend internship.
 
 %-----------SKILLS-----------
 \\section{TECHNICAL SKILLS}
 \\begin{itemize}[leftmargin=0.15in, label={}]
     \\item \\textbf{Data Integration \\& ETL/ELT:} End-to-End Pipeline Design, Extract--Transform--Load (ETL), Incremental \\& Full Loads, Change Data Capture (CDC), Slowly Changing Dimensions (SCD Type 1 \\& 2), Data Cleansing \\& Mapping Rules, IBM DataStage Concepts
-    \\item \\textbf{Data Warehousing \\& BI:} Dimensional Modeling (Kimball Methodology), Star Schema, Snowflake Schema, Fact \\& Dimension Tables, Data Marts, Power BI Dashboards, Data Integrity Verification
+    \\item \\textbf{Data Warehousing \\& BI:} Dimensional Modeling (Kimball Methodology), Star Schema, Snowflake Schema, Fact \\& Dimension Tables, Data Marts, Data Quality Validation, Data Integrity Verification
     \\item \\textbf{Databases \\& Querying:} Microsoft SQL Server (2019/2022), Azure SQL Database, MySQL 8, PostgreSQL, T-SQL (Stored Procedures, Index Tuning, Execution Plans, Window Functions, CTEs), EF Core Migrations
     \\item \\textbf{Languages \\& Frameworks:} Python (pandas, NumPy, SQLAlchemy, requests), C\\# (.NET 8 / .NET Core), ASP.NET Core Web API, Entity Framework Core, TypeScript, JavaScript
     \\item \\textbf{Cloud, DevOps \\& Tools:} Microsoft Azure (Azure SQL, App Service), AWS (S3, CloudFormation), Docker, Docker Compose, GitHub Actions, Azure DevOps Pipelines, Bicep (IaC), PowerShell, Linux + Neovim, Git, SSMS, Postman, Swagger
@@ -800,21 +819,12 @@ Data Systems and Integration Engineer with a strong foundation in backend softwa
 \\resumeSubHeadingListStart
 
 \\resumeProjectHeading
-{SalesFlow -- End-to-End ETL Pipeline \\& Data Warehouse}{Python, SQL Server, pandas}
+{SalesFlow -- Incremental ETL \\& Star Schema Warehouse}{\\href{https://github.com/Hazem-Yasin/SalesFlow}{github.com/Hazem-Yasin/SalesFlow}}
 \\resumeItemListStart
-    \\resumeItem{\\textbf{Tech Stack:} Python 3, pandas, requests, SQL Server 2022, SQLAlchemy, Stored Procedures, Power BI}
-    \\resumeItem{Engineered an automated ETL pipeline extracting sales transactions from public REST APIs, applying multi-stage transformations (type casting, null handling, deduplication, business rule validation), and loading clean records into a SQL Server data warehouse}
-    \\resumeItem{Modeled a Kimball star schema warehouse with central \\texttt{fact\\_sales} and dimension tables (\\texttt{dim\\_customer}, \\texttt{dim\\_product}, \\texttt{dim\\_region}, \\texttt{dim\\_date})}
-    \\resumeItem{Implemented watermark-based Change Data Capture (CDC) for incremental loads, reducing pipeline runtime by \\textbf{60\\%} on subsequent executions, and built a Power BI reporting dashboard exposing revenue trends and regional KPIs}
-\\resumeItemListEnd
-
-\\resumeProjectHeading
-{HR Analytics Data Mart -- Dimensional Modeling \\& BI Integration}{SQL Server, Python, Power BI}
-\\resumeItemListStart
-    \\resumeItem{\\textbf{Tech Stack:} Python 3, pandas, SQL Server 2022, SCD Type 2, Data Quality Rules, Power BI}
-    \\resumeItem{Designed a subject-oriented HR data mart extracting employee, attendance, and performance records from OLTP data sources}
-    \\resumeItem{Applied \\textbf{SCD Type 2 (Slowly Changing Dimensions)} on \\texttt{dim\\_employee} to preserve historical tracking of department transfers and promotions for accurate point-in-time reporting}
-    \\resumeItem{Built data quality validation rules enforcing referential integrity and built Power BI dashboards tracking headcount and attrition trends}
+    \\resumeItem{\\textbf{Tech Stack:} Python 3, pandas, SQLAlchemy, SQL (SQLite), pytest, GitHub}
+    \\resumeItem{Built an ETL pipeline (CSV or REST API source) that cleans, type-casts, deduplicates, and validates records, loading a Kimball star schema (\\texttt{fact\\_sales}, \\texttt{dim\\_customer}, \\texttt{dim\\_product}, \\texttt{dim\\_date})}
+    \\resumeItem{Implemented watermark-based Change Data Capture for incremental loads, an \\textbf{SCD Type 2} customer dimension preserving history, and idempotent upserts so reruns never duplicate facts}
+    \\resumeItem{Logged rejected rows with reasons to a data-quality table instead of dropping them; covered by 26 automated pytest tests}
 \\resumeItemListEnd
 
 \\resumeSubHeadingListEnd
@@ -901,7 +911,8 @@ Customer-focused Technical Support and Operations Specialist with 8+ years of co
     \\item \\textbf{OS, Networking \\& Systems:} Windows 10/11 Enterprise, Linux (Ubuntu), Remote Desktop Assistance (RDP, TeamViewer), TCP/IP, DNS, DHCP, VPN Setup, Enterprise Wi-Fi Troubleshooting, Knowledge Base (KB) Authoring
     \\item \\textbf{Customer Experience \\& Operations:} Inbound/Outbound Support, Multi-Channel Communication (Voice, Email, Chat, CRM), Conflict De-escalation, Customer Retention, Case Documentation, Account Security \\& Privacy Compliance
     \\item \\textbf{Support Metrics \\& Service SLAs:} CSAT (95\\% Sustained Target), Average Handle Time (AHT) Optimization, SLA Adherence, First Contact Resolution (FCR), Incident Queue Management, Tier-2/Tier-3 Global Escalation
-    \\item \\textbf{Automation \\& Tooling:} ServiceNow, CRM Systems, PowerShell, Python Scripting, Slack Webhooks, Microsoft Teams, Office 365, Chrome Extension APIs, Linux + Neovim
+    \\item \\textbf{Automation \\& Tooling:} ServiceNow, CRM Systems, PowerShell Scripting (read-only triage tooling), Python Scripting, Slack Webhooks, Microsoft Teams, Office 365, Chrome Extension APIs, Linux + Neovim
+    \\item \\textbf{Projects:} \\href{https://github.com/Hazem-Yasin/SupportKit}{SupportKit} -- PowerShell triage toolkit checking disk, memory, uptime, critical events, crash dumps, failed services, pending reboot, and DNS/network, with OK/Warn/Fail output for tickets
     \\item \\textbf{Languages:} English (Full Professional Proficiency), Arabic (Native)
 \\end{itemize}
 

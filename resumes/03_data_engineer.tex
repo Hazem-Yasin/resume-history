@@ -52,13 +52,13 @@
 
 %-----------SUMMARY-----------
 \section{SUMMARY}
-Data Systems and Integration Engineer with a strong foundation in backend software engineering (.NET 8, C\#, Python, SQL Server) and practical expertise designing ETL/ELT pipelines, dimensional data models, and business intelligence solutions. Experienced in extracting data from REST APIs and OLTP systems, applying multi-stage transformations (CDC, SCD Type 2, data validation), and loading clean datasets into data marts and warehouses. Demonstrated impact improving database query performance by 25\% and reducing ETL pipeline execution times by 60\%.
+Data Systems and Integration Engineer with a strong foundation in backend software engineering (.NET 8, C\#, Python, SQL Server) and practical expertise designing ETL/ELT pipelines, dimensional data models, and business intelligence solutions. Experienced in extracting data from REST APIs and OLTP systems, applying multi-stage transformations (CDC, SCD Type 2, data validation), and loading clean datasets into data marts and warehouses. Improved SQL Server query performance by 25\% during a backend internship.
 
 %-----------SKILLS-----------
 \section{TECHNICAL SKILLS}
 \begin{itemize}[leftmargin=0.15in, label={}]
     \item \textbf{Data Integration \& ETL/ELT:} End-to-End Pipeline Design, Extract--Transform--Load (ETL), Incremental \& Full Loads, Change Data Capture (CDC), Slowly Changing Dimensions (SCD Type 1 \& 2), Data Cleansing \& Mapping Rules, IBM DataStage Concepts
-    \item \textbf{Data Warehousing \& BI:} Dimensional Modeling (Kimball Methodology), Star Schema, Snowflake Schema, Fact \& Dimension Tables, Data Marts, Power BI Dashboards, Data Integrity Verification
+    \item \textbf{Data Warehousing \& BI:} Dimensional Modeling (Kimball Methodology), Star Schema, Snowflake Schema, Fact \& Dimension Tables, Data Marts, Data Quality Validation, Data Integrity Verification
     \item \textbf{Databases \& Querying:} Microsoft SQL Server (2019/2022), Azure SQL Database, MySQL 8, PostgreSQL, T-SQL (Stored Procedures, Index Tuning, Execution Plans, Window Functions, CTEs), EF Core Migrations
     \item \textbf{Languages \& Frameworks:} Python (pandas, NumPy, SQLAlchemy, requests), C\# (.NET 8 / .NET Core), ASP.NET Core Web API, Entity Framework Core, TypeScript, JavaScript
     \item \textbf{Cloud, DevOps \& Tools:} Microsoft Azure (Azure SQL, App Service), AWS (S3, CloudFormation), Docker, Docker Compose, GitHub Actions, Azure DevOps Pipelines, Bicep (IaC), PowerShell, Linux + Neovim, Git, SSMS, Postman, Swagger
@@ -97,21 +97,12 @@ Data Systems and Integration Engineer with a strong foundation in backend softwa
 \resumeSubHeadingListStart
 
 \resumeProjectHeading
-{SalesFlow -- End-to-End ETL Pipeline \& Data Warehouse}{Python, SQL Server, pandas}
+{SalesFlow -- Incremental ETL \& Star Schema Warehouse}{\href{https://github.com/Hazem-Yasin/SalesFlow}{github.com/Hazem-Yasin/SalesFlow}}
 \resumeItemListStart
-    \resumeItem{\textbf{Tech Stack:} Python 3, pandas, requests, SQL Server 2022, SQLAlchemy, Stored Procedures, Power BI}
-    \resumeItem{Engineered an automated ETL pipeline extracting sales transactions from public REST APIs, applying multi-stage transformations (type casting, null handling, deduplication, business rule validation), and loading clean records into a SQL Server data warehouse}
-    \resumeItem{Modeled a Kimball star schema warehouse with central \texttt{fact\_sales} and dimension tables (\texttt{dim\_customer}, \texttt{dim\_product}, \texttt{dim\_region}, \texttt{dim\_date})}
-    \resumeItem{Implemented watermark-based Change Data Capture (CDC) for incremental loads, reducing pipeline runtime by \textbf{60\%} on subsequent executions, and built a Power BI reporting dashboard exposing revenue trends and regional KPIs}
-\resumeItemListEnd
-
-\resumeProjectHeading
-{HR Analytics Data Mart -- Dimensional Modeling \& BI Integration}{SQL Server, Python, Power BI}
-\resumeItemListStart
-    \resumeItem{\textbf{Tech Stack:} Python 3, pandas, SQL Server 2022, SCD Type 2, Data Quality Rules, Power BI}
-    \resumeItem{Designed a subject-oriented HR data mart extracting employee, attendance, and performance records from OLTP data sources}
-    \resumeItem{Applied \textbf{SCD Type 2 (Slowly Changing Dimensions)} on \texttt{dim\_employee} to preserve historical tracking of department transfers and promotions for accurate point-in-time reporting}
-    \resumeItem{Built data quality validation rules enforcing referential integrity and built Power BI dashboards tracking headcount and attrition trends}
+    \resumeItem{\textbf{Tech Stack:} Python 3, pandas, SQLAlchemy, SQL (SQLite), pytest, GitHub}
+    \resumeItem{Built an ETL pipeline (CSV or REST API source) that cleans, type-casts, deduplicates, and validates records, loading a Kimball star schema (\texttt{fact\_sales}, \texttt{dim\_customer}, \texttt{dim\_product}, \texttt{dim\_date})}
+    \resumeItem{Implemented watermark-based Change Data Capture for incremental loads, an \textbf{SCD Type 2} customer dimension preserving history, and idempotent upserts so reruns never duplicate facts}
+    \resumeItem{Logged rejected rows with reasons to a data-quality table instead of dropping them; covered by 26 automated pytest tests}
 \resumeItemListEnd
 
 \resumeSubHeadingListEnd

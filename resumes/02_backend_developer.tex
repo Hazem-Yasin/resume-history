@@ -57,8 +57,9 @@ Backend Software Engineer specializing in C\#, .NET 8, ASP.NET Core Web API, and
 %-----------SKILLS-----------
 \section{TECHNICAL SKILLS}
 \begin{itemize}[leftmargin=0.15in, label={}]
-    \item \textbf{Backend \& Frameworks:} C\#, .NET 8 / .NET Core, ASP.NET Core Web API, ASP.NET MVC, .NET MAUI, LINQ, Async/Await
-    \item \textbf{Architecture \& Design Patterns:} Clean Architecture, SOLID Principles, Repository \& Unit of Work, Dependency Injection, RESTful API Design
+    \item \textbf{Backend \& Frameworks:} C\#, .NET 8 / .NET Core, ASP.NET Core Web API, ASP.NET MVC, .NET MAUI, LINQ, Async/Await, Background Services (Worker Service)
+    \item \textbf{Architecture \& Design Patterns:} Clean Architecture, SOLID Principles, Repository \& Unit of Work, Dependency Injection, RESTful API Design, Event-Driven Messaging, Idempotent Consumers, Cache-Aside
+    \item \textbf{Messaging \& Caching:} RabbitMQ (exchanges, durable queues, publisher confirms, acks, dead-letter queues), Redis (cache-aside, TTL, invalidation)
     \item \textbf{Database \& ORM:} SQL Server 2022, Azure SQL Database, MySQL 8, Entity Framework Core (Code-First), ADO.NET, Stored Procedures, Index Tuning, Query Execution Optimization
     \item \textbf{Security \& Middleware:} JWT Authentication, Role-Based Access Control (RBAC), Two-Factor Authentication (OTP), API Rate Limiting, Custom Exception Middleware
     \item \textbf{DevOps, Cloud \& Tools:} Docker, Docker Compose, Nginx, Azure App Service, AWS S3, GitHub Enterprise, Azure DevOps, Git, Postman, Swagger/OpenAPI, Linux + Neovim, Python, PowerShell
@@ -97,6 +98,15 @@ Backend Software Engineer specializing in C\#, .NET 8, ASP.NET Core Web API, and
 %-----------PROJECTS-----------
 \section{KEY BACKEND PROJECTS}
 \resumeSubHeadingListStart
+
+\resumeProjectHeading
+{OrderStream -- Event-Driven Order Processing (RabbitMQ \& Redis)}{\href{https://github.com/Hazem-Yasin/OrderStream}{github.com/Hazem-Yasin/OrderStream}}
+\resumeItemListStart
+    \resumeItem{\textbf{Stack:} C\#, ASP.NET Core Web API (.NET 8), Worker Service, RabbitMQ, Redis, EF Core, Docker Compose, xUnit}
+    \resumeItem{Built an API that persists orders and publishes events to RabbitMQ (durable queues, publisher confirms), consumed by a background worker with manual acks, prefetch limits, and a dead-letter queue for failed messages}
+    \resumeItem{Implemented an idempotent consumer for at-least-once delivery and Redis cache-aside reads with TTL and invalidation; covered by 13 xUnit tests}
+\resumeItemListEnd
+
 
 \resumeProjectHeading
 {AssetDesk -- Layered Backend REST API \& Integration Engine}{\href{https://github.com/Hazem-Yasin/AssetDesk}{github.com/Hazem-Yasin/AssetDesk}}

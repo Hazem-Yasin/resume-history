@@ -384,7 +384,7 @@
                         <span class="arrow">➔ generates ➔</span>
                         <span class="node" style="border: 1px solid var(--accent-purple);">03_data_engineer.tex</span>
                         <span class="arrow">➔ links to ➔</span>
-                        <span class="node" style="border: 1px solid var(--accent-emerald);">SalesFlow ETL, HR Data Mart, QuizBee Analytics, Query Optimization 25%</span>
+                        <span class="node" style="border: 1px solid var(--accent-emerald);">SalesFlow ETL (CDC, SCD2), QuizBee Analytics, Query Optimization 25%</span>
                     </div>
 
                     <div class="connection-row">
@@ -428,7 +428,7 @@
                             <td><strong class="code-pill">resumes/03_data_engineer.tex</strong></td>
                             <td>Data Engineer (Priority 3)</td>
                             <td><span class="badge badge-green">Active</span></td>
-                            <td>T-SQL, SQL Server 2022, Azure SQL, MySQL 8, Python, ETL/CDC, Star Schema, SCD Type 2, Power BI, Query Optimization (25%), Azure, Bicep</td>
+                            <td>T-SQL, SQL Server 2022, Azure SQL, MySQL 8, Python, ETL/CDC, Star Schema, SCD Type 2, Query Optimization (25%), Azure, Bicep</td>
                         </tr>
                         <tr>
                             <td><strong class="code-pill">resumes/04_it_support_customer_service.tex</strong></td>
@@ -496,6 +496,27 @@
                             <td>C#, .NET 8, SQL Server / Azure SQL / MySQL, jQuery, Knockout.js, Azure DevOps, Bicep</td>
                             <td>Kanban drag-and-drop lifecycle, state machine validation, multi-stage Azure DevOps pipeline, Bicep IaC templates</td>
                             <td>01_fullstack_developer, 02_backend_developer</td>
+                        </tr>
+                        <tr>
+                            <td><strong>OrderStream</strong></td>
+                            <td><span class="badge badge-green">GitHub Public</span></td>
+                            <td>.NET 8, ASP.NET Core, Worker Service, RabbitMQ, Redis, EF Core, Docker Compose</td>
+                            <td>Event-driven orders: publisher confirms, dead-letter queue, idempotent consumer, Redis cache-aside, 13 xUnit tests</td>
+                            <td>01_fullstack_developer, 02_backend_developer</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SalesFlow</strong></td>
+                            <td><span class="badge badge-green">GitHub Public</span></td>
+                            <td>Python, pandas, SQLAlchemy, SQLite, pytest</td>
+                            <td>Incremental ETL: CDC watermark, star schema, SCD Type 2, idempotent upserts, data-quality reject log, 26 tests</td>
+                            <td>03_data_engineer</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SupportKit</strong></td>
+                            <td><span class="badge badge-green">GitHub Public</span></td>
+                            <td>PowerShell 5.1, CIM/WMI, Windows Event Log, Pester</td>
+                            <td>Read-only support triage: disk, memory, uptime, events, crash dumps, services, pending reboot, network; OK/Warn/Fail output</td>
+                            <td>04_it_support_customer_service</td>
                         </tr>
                         <tr>
                             <td><strong>Action Gameplay Prototype</strong></td>
@@ -600,7 +621,7 @@
                         </tr>
                         <tr>
                             <td>Data Engineering</td>
-                            <td>Python, ETL/CDC, Star Schema, Power BI</td>
+                            <td>Python, ETL/CDC, Star Schema</td>
                             <td>—</td>
                             <td><span class="badge badge-green">Core</span></td>
                             <td>—</td>

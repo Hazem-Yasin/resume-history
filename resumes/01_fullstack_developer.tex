@@ -62,6 +62,7 @@ Full-Stack Software Engineer with 2+ years of experience designing and shipping 
     \item \textbf{Security:} JWT Authentication, Role-Based Access Control (RBAC), 2FA/OTP, API Rate Limiting, Custom Exception Middleware
     \item \textbf{Databases \& ORM:} SQL Server 2022, Azure SQL, MySQL 8, Entity Framework Core (Code-First, Migrations), Stored Procedures, Index Tuning, Query Optimization
     \item \textbf{Cloud \& DevOps:} Microsoft Azure (App Service, Azure SQL), AWS (S3, CloudFormation), Docker, Docker Compose, Nginx, GitHub Actions, Azure DevOps Pipelines, Bicep (IaC)
+    \item \textbf{Messaging \& Caching:} RabbitMQ (queues, acks, dead-letter), Redis (cache-aside)
     \item \textbf{Testing \& Tools:} xUnit, Moq, Vitest, Integration Testing, TDD, Postman, Swagger/OpenAPI, Git, GitHub Enterprise, Agile/Scrum, Linux + Neovim, Python, PowerShell
 \end{itemize}
 
@@ -104,6 +105,14 @@ Full-Stack Software Engineer with 2+ years of experience designing and shipping 
     \resumeItem{Built a layered full-stack app with optimistic concurrency conflict resolution (HTTP 409), IP-based rate limiting, and AWS S3 attachment storage}
     \resumeItem{Wrote 52 integration tests run against transient MySQL service containers in a GitHub Actions CI pipeline}
 \resumeItemListEnd
+\resumeProjectHeading
+{OrderStream -- Event-Driven Order Processing}{\href{https://github.com/Hazem-Yasin/OrderStream}{github.com/Hazem-Yasin/OrderStream}}
+\resumeItemListStart
+    \resumeItem{\textbf{Stack:} ASP.NET Core Web API (.NET 8), Worker Service, RabbitMQ, Redis, EF Core, Docker Compose, xUnit}
+    \resumeItem{Decoupled order intake from processing with RabbitMQ (publisher confirms, dead-letter queue, idempotent consumer) and Redis cache-aside reads; 13 automated tests}
+\resumeItemListEnd
+
+
 
 \resumeProjectHeading
 {SprintBoard -- Agile Lifecycle Kanban Board}{\href{https://github.com/Hazem-Yasin/SprintBoard}{github.com/Hazem-Yasin/SprintBoard}}
