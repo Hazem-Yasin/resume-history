@@ -278,7 +278,7 @@
             </p>
         </div>
         <div>
-            <span class="badge badge-blue">3 Target Tracks</span>
+            <span class="badge badge-blue">4 Target Tracks</span>
             <span class="badge badge-green">7 Key Projects</span>
             <span class="badge badge-purple">5 Companies</span>
             <span class="badge badge-rose">Archive: 8 files</span>
@@ -372,17 +372,25 @@
                     </div>
 
                     <div class="connection-row">
-                        <span class="node" style="border: 1px solid var(--accent-blue);">Data Engineer (Priority 2)</span>
+                        <span class="node" style="border: 1px solid var(--accent-blue);">Backend Developer (Priority 2)</span>
                         <span class="arrow">➔ generates ➔</span>
-                        <span class="node" style="border: 1px solid var(--accent-purple);">02_data_engineer.tex</span>
+                        <span class="node" style="border: 1px solid var(--accent-purple);">02_backend_developer.tex</span>
+                        <span class="arrow">➔ links to ➔</span>
+                        <span class="node" style="border: 1px solid var(--accent-emerald);">AssetDesk, SprintBoard, QuizBee, DiscountRadar360, BulkyBook</span>
+                    </div>
+
+                    <div class="connection-row">
+                        <span class="node" style="border: 1px solid var(--accent-blue);">Data Engineer (Priority 3)</span>
+                        <span class="arrow">➔ generates ➔</span>
+                        <span class="node" style="border: 1px solid var(--accent-purple);">03_data_engineer.tex</span>
                         <span class="arrow">➔ links to ➔</span>
                         <span class="node" style="border: 1px solid var(--accent-emerald);">SalesFlow ETL, HR Data Mart, QuizBee Analytics, Query Optimization 25%</span>
                     </div>
 
                     <div class="connection-row">
-                        <span class="node" style="border: 1px solid var(--accent-blue);">IT Support &amp; Customer Service (Priority 3)</span>
+                        <span class="node" style="border: 1px solid var(--accent-blue);">IT Support &amp; Customer Service (Priority 4)</span>
                         <span class="arrow">➔ generates ➔</span>
-                        <span class="node" style="border: 1px solid var(--accent-purple);">03_it_support_customer_service.tex</span>
+                        <span class="node" style="border: 1px solid var(--accent-purple);">04_it_support_customer_service.tex</span>
                         <span class="arrow">➔ links to ➔</span>
                         <span class="node" style="border: 1px solid var(--accent-amber);">IBM, Concentrix, Raya CX, Teleconnect, Egylière</span>
                     </div>
@@ -411,14 +419,20 @@
                             <td>C#, .NET 8, Angular 20 (Signals), React 18 (TypeScript), SQL Server, MySQL, JWT/RBAC, Docker, Nginx, Azure, AWS S3, GitHub Actions, Azure DevOps, Bicep</td>
                         </tr>
                         <tr>
-                            <td><strong class="code-pill">resumes/02_data_engineer.tex</strong></td>
-                            <td>Data Engineer (Priority 2)</td>
+                            <td><strong class="code-pill">resumes/02_backend_developer.tex</strong></td>
+                            <td>Backend Developer (Priority 2)</td>
+                            <td><span class="badge badge-green">Active</span></td>
+                            <td>C#, .NET 8, ASP.NET Core Web API, Clean Architecture, EF Core, SQL Server, MySQL, JWT/RBAC, rate limiting, Docker, Nginx, xUnit</td>
+                        </tr>
+                        <tr>
+                            <td><strong class="code-pill">resumes/03_data_engineer.tex</strong></td>
+                            <td>Data Engineer (Priority 3)</td>
                             <td><span class="badge badge-green">Active</span></td>
                             <td>T-SQL, SQL Server 2022, Azure SQL, MySQL 8, Python, ETL/CDC, Star Schema, SCD Type 2, Power BI, Query Optimization (25%), Azure, Bicep</td>
                         </tr>
                         <tr>
-                            <td><strong class="code-pill">resumes/03_it_support_customer_service.tex</strong></td>
-                            <td>IT Support, Tech Support &amp; Customer Service (Priority 3)</td>
+                            <td><strong class="code-pill">resumes/04_it_support_customer_service.tex</strong></td>
+                            <td>IT Support, Tech Support &amp; Customer Service (Priority 4)</td>
                             <td><span class="badge badge-green">Active</span></td>
                             <td>8+ Years Support Ops, 95% CSAT, AHT/SLA, Lenovo Diagnostics, Device Manager, Windows Event Viewer, IBM, Concentrix, Raya CX, Egylière</td>
                         </tr>
@@ -453,35 +467,35 @@
                             <td><span class="badge badge-blue">IBM Internal</span></td>
                             <td>.NET Core, Role-based access, Cooldown logic</td>
                             <td>Break scheduling platform with cooldown timers ensuring fair shift break distribution and zero queue coverage gaps</td>
-                            <td>03_it_support_customer_service, 01_fullstack_developer</td>
+                            <td>04_it_support_customer_service, 01_fullstack_developer</td>
                         </tr>
                         <tr>
                             <td><strong>DiscountRadar360</strong></td>
                             <td><span class="badge badge-blue">IBM Internal</span></td>
                             <td>.NET Web API, .NET MAUI, Alert Engine</td>
                             <td>Smart notification engine delivering location- and time-triggered company discount alerts to employees</td>
-                            <td>01_fullstack_developer, 03_it_support_customer_service</td>
+                            <td>01_fullstack_developer, 04_it_support_customer_service</td>
                         </tr>
                         <tr>
                             <td><strong>Queue Catcher</strong></td>
                             <td><span class="badge badge-blue">IBM Internal</span></td>
                             <td>Chrome Extension API, Slack Webhook API, JavaScript, PowerShell</td>
                             <td>Monitors queue volume surges in real-time, fires Slack webhook alerts to 15+ agents, cut team delay by 40%</td>
-                            <td>01_fullstack_developer, 02_data_engineer, 03_it_support_customer_service</td>
+                            <td>01_fullstack_developer, 03_data_engineer, 04_it_support_customer_service</td>
                         </tr>
                         <tr>
                             <td><strong>AssetDesk</strong></td>
                             <td><span class="badge badge-green">GitHub Public</span></td>
                             <td>C#, .NET 8, React, TypeScript, MySQL 8, AWS S3, Docker, GitHub Actions</td>
                             <td>Optimistic concurrency (HTTP 409 UI flow), rate-limiting, cloud S3 abstraction, 52 API integration tests + 8 React tests</td>
-                            <td>01_fullstack_developer, 02_data_engineer</td>
+                            <td>01_fullstack_developer, 02_backend_developer, 03_data_engineer</td>
                         </tr>
                         <tr>
                             <td><strong>SprintBoard</strong></td>
                             <td><span class="badge badge-green">GitHub Public</span></td>
                             <td>C#, .NET 8, SQL Server / Azure SQL / MySQL, jQuery, Knockout.js, Azure DevOps, Bicep</td>
                             <td>Kanban drag-and-drop lifecycle, state machine validation, multi-stage Azure DevOps pipeline, Bicep IaC templates</td>
-                            <td>01_fullstack_developer</td>
+                            <td>01_fullstack_developer, 02_backend_developer</td>
                         </tr>
                         <tr>
                             <td><strong>Action Gameplay Prototype</strong></td>

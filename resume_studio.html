@@ -373,8 +373,9 @@
             </div>
             <select id="resumeSelect" class="select-resume" onchange="loadSelectedResume()">
                 <option value="01_fullstack_developer.tex">Full-Stack Developer (.NET 8 &amp; Angular/React) - Priority 1</option>
-                <option value="02_data_engineer.tex">Data Engineer (SQL Server, ETL &amp; BI) - Priority 2</option>
-                <option value="03_it_support_customer_service.tex">IT Support, Technical Support &amp; Customer Service - Priority 3</option>
+                <option value="02_backend_developer.tex">Backend Developer (.NET 8, REST APIs &amp; SQL) - Priority 2</option>
+                <option value="03_data_engineer.tex">Data Engineer (SQL Server, ETL &amp; BI) - Priority 3</option>
+                <option value="04_it_support_customer_service.tex">IT Support, Technical Support &amp; Customer Service - Priority 4</option>
             </select>
         </div>
 
@@ -411,7 +412,7 @@
     <div id="toast" class="copied-toast">✓ LaTeX Code Copied to Clipboard!</div>
 
     <script>
-        // RAW LATEX SOURCE CODE FOR THE 3 ACTIVE RESUMES (mirrors /resumes/*.tex)
+        // RAW LATEX SOURCE CODE FOR THE 4 ACTIVE RESUMES (mirrors /resumes/*.tex)
         const RESUME_SOURCES = {
             "01_fullstack_developer.tex": `\\documentclass[letterpaper,10pt]{article}
 \\usepackage{cmap}
@@ -556,7 +557,151 @@ Full-Stack Software Engineer with 2+ years of experience designing and shipping 
 \\end{itemize}
 
 \\end{document}`,
-            "02_data_engineer.tex": `\\documentclass[letterpaper,10pt]{article}
+            "02_backend_developer.tex": `\\documentclass[letterpaper,10pt]{article}
+\\usepackage{cmap}
+\\usepackage{titlesec}
+\\usepackage{enumitem}
+\\usepackage[hidelinks]{hyperref}
+\\usepackage[english]{babel}
+\\usepackage[top=0.45in, bottom=0.45in, left=0.6in, right=0.6in]{geometry}
+\\usepackage[T1]{fontenc}
+\\input{glyphtounicode}
+\\pdfgentounicode=1
+\\pagestyle{empty}
+\\urlstyle{same}
+\\raggedbottom
+\\raggedright
+
+% Sections formatting
+\\titleformat{\\section}{
+  \\vspace{-6pt}\\scshape\\raggedright\\large\\bfseries
+}{}{0em}{}[\\titlerule \\vspace{-3pt}]
+
+% Custom commands
+\\newcommand{\\resumeItem}[1]{
+  \\item #1
+}
+\\newcommand{\\resumeSubheading}[4]{
+  \\item
+  \\textbf{#1} \\hfill \\textbf{#2} \\\\
+  \\textit{#3} \\hfill \\textit{#4}
+}
+\\newcommand{\\resumeProjectHeading}[2]{
+  \\item
+  \\textbf{#1} \\hfill \\textit{#2}
+}
+\\newcommand{\\resumeSubHeadingListStart}{\\begin{itemize}[leftmargin=0.15in, label={}, itemsep=3.5pt, parsep=0pt, topsep=2.5pt]}
+\\newcommand{\\resumeSubHeadingListEnd}{\\end{itemize}}
+\\newcommand{\\resumeItemListStart}{\\begin{itemize}[leftmargin=0.15in, itemsep=1.2pt, parsep=0pt, topsep=1.5pt]}
+\\newcommand{\\resumeItemListEnd}{\\end{itemize}\\vspace{1pt}}
+
+%-------------------------------------------
+\\begin{document}
+
+%----------HEADING----------
+\\begin{center}
+    \\textbf{\\Huge Hazem Yasin} \\\\ \\vspace{4pt}
+    Backend Software Engineer $|$ .NET 8, REST APIs \\& SQL Databases \\\\ \\vspace{6pt}
+    +20 106 802 3545 $|$
+    \\href{mailto:hazem.yasin.1416@gmail.com}{hazem.yasin.1416@gmail.com} $|$
+    Giza, Egypt $|$
+    \\href{https://linkedin.com/in/hazem-ya-sin}{linkedin.com/in/hazem-ya-sin} $|$
+    \\href{https://github.com/Hazem-Yasin}{github.com/Hazem-Yasin}
+\\end{center}
+
+%-----------SUMMARY-----------
+\\section{SUMMARY}
+Backend Software Engineer specializing in C\\#, .NET 8, ASP.NET Core Web API, and relational database architecture (SQL Server, MySQL, Azure SQL). Experience designing RESTful services, implementing Clean Architecture and Repository/Unit of Work patterns, optimizing database queries by 25\\%, and securing endpoints with JWT/2FA. Experienced in building enterprise notification engines, Docker containerization, asynchronous data processing, Linux + Neovim development, and automated CI/CD workflows.
+
+%-----------SKILLS-----------
+\\section{TECHNICAL SKILLS}
+\\begin{itemize}[leftmargin=0.15in, label={}]
+    \\item \\textbf{Backend \\& Frameworks:} C\\#, .NET 8 / .NET Core, ASP.NET Core Web API, ASP.NET MVC, .NET MAUI, LINQ, Async/Await
+    \\item \\textbf{Architecture \\& Design Patterns:} Clean Architecture, SOLID Principles, Repository \\& Unit of Work, Dependency Injection, RESTful API Design
+    \\item \\textbf{Database \\& ORM:} SQL Server 2022, Azure SQL Database, MySQL 8, Entity Framework Core (Code-First), ADO.NET, Stored Procedures, Index Tuning, Query Execution Optimization
+    \\item \\textbf{Security \\& Middleware:} JWT Authentication, Role-Based Access Control (RBAC), Two-Factor Authentication (OTP), API Rate Limiting, Custom Exception Middleware
+    \\item \\textbf{DevOps, Cloud \\& Tools:} Docker, Docker Compose, Nginx, Azure App Service, AWS S3, GitHub Enterprise, Azure DevOps, Git, Postman, Swagger/OpenAPI, Linux + Neovim, Python, PowerShell
+    \\item \\textbf{Testing:} xUnit, Moq, Integration Testing, Test-Driven Development (TDD)
+\\end{itemize}
+
+%-----------EXPERIENCE-----------
+\\section{PROFESSIONAL EXPERIENCE}
+\\resumeSubHeadingListStart
+
+\\resumeSubheading
+{Software Developer \\& Technical Specialist}{Sep 2024 -- Present}
+{IBM}{Giza, Egypt}
+\\resumeItemListStart
+    \\resumeItem{Engineered backend RESTful services for \\textbf{QuizBee}, an internal evaluation platform with ASP.NET Core Web API (.NET 8), EF Core, and SQL Server, featuring automated grading and role-based access control}
+    \\resumeItem{Architected \\textbf{DiscountRadar360}, a smart notification backend utilizing ASP.NET Core Web API delivering location- and time-triggered alert dispatches to employees}
+    \\resumeItem{Built \\textbf{Queue Catcher}, an automated real-time event dispatcher alerting team members via Slack webhooks, cutting operational response lag by \\textbf{40\\%}}
+    \\resumeItem{Implemented custom middleware for authentication, logging, and global error handling, ensuring resilient API performance}
+    \\resumeItem{Built data access layers with EF Core (code-first migrations) and asynchronous LINQ queries}
+    \\resumeItem{Containerized the QuizBee backend with Docker multi-stage builds, Docker Compose, and an Nginx reverse proxy}
+\\resumeItemListEnd
+
+\\resumeSubheading
+{Backend .NET Developer Intern}{Jun 2024 -- Jul 2024}
+{Smartly Techs}{Cairo, Egypt}
+\\resumeItemListStart
+    \\resumeItem{Developed full-lifecycle CRUD RESTful APIs and custom plugins on NopCommerce (.NET Core) serving 10,000+ active users}
+    \\resumeItem{Engineered end-to-end data flows from relational database schemas through business logic layers to controller endpoints}
+    \\resumeItem{Optimized complex SQL Server stored procedures and database schemas, improving query execution performance by \\textbf{25\\%}}
+    \\resumeItem{Enforced security policies by integrating JWT token validation and role-based authorization filters}
+    \\resumeItem{Authored comprehensive xUnit integration and unit tests covering domain business logic and API endpoints}
+\\resumeItemListEnd
+
+\\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\\section{KEY BACKEND PROJECTS}
+\\resumeSubHeadingListStart
+
+\\resumeProjectHeading
+{AssetDesk -- Layered Backend REST API \\& Integration Engine}{\\href{https://github.com/Hazem-Yasin/AssetDesk}{github.com/Hazem-Yasin/AssetDesk}}
+\\resumeItemListStart
+    \\resumeItem{\\textbf{Tech Stack:} C\\#, ASP.NET Core Web API (.NET 8), EF Core, MySQL 8, AWS S3, Docker, xUnit}
+    \\resumeItem{Built a decoupled, layered backend with business logic layer abstraction, optimistic concurrency control (HTTP 409), and IP-based rate limiting}
+    \\resumeItem{Designed and executed 52 automated backend integration tests validating API endpoints against real MySQL instances in CI}
+\\resumeItemListEnd
+
+\\resumeProjectHeading
+{SprintBoard -- Agile Lifecycle API \\& Multi-Database Engine}{\\href{https://github.com/Hazem-Yasin/SprintBoard}{github.com/Hazem-Yasin/SprintBoard}}
+\\resumeItemListStart
+    \\resumeItem{\\textbf{Tech Stack:} C\\#, ASP.NET Core Web API (.NET 8), EF Core, SQL Server / Azure SQL / MySQL, Azure DevOps, xUnit}
+    \\resumeItem{Engineered backend sprint lifecycle state-machine enforcing domain invariants across sprints, tasks, and velocity metrics}
+    \\resumeItem{Implemented runtime multi-provider database switching (SQL Server and MySQL) with isolated migration pipelines}
+\\resumeItemListEnd
+
+\\resumeProjectHeading
+{BulkyBook -- Full-Stack E-Commerce Platform}{ASP.NET Core MVC, Azure, SQL Server, Stripe}
+\\resumeItemListStart
+    \\resumeItem{Built an e-commerce platform with shopping cart, order management, Identity authentication, Stripe payments, and SendGrid email notifications}
+    \\resumeItem{Deployed to \\textbf{Microsoft Azure} with automated CI/CD and EF Core migrations; applied Repository and Unit of Work patterns}
+\\resumeItemListEnd
+
+\\resumeSubHeadingListEnd
+
+%-----------EDUCATION & TRAINING-----------
+\\section{EDUCATION \\& PROFESSIONAL DEVELOPMENT}
+\\resumeSubHeadingListStart
+
+\\resumeSubheading
+{Diploma in Full-Stack (.NET) Software Development}{May 2023 -- May 2024}
+{Meta Classroom Learning Center}{6th of October, Giza, Egypt}
+\\resumeItemListStart
+    \\resumeItem{400+ hours of software engineering, Clean Architecture, REST API design, database modeling, and modern web frameworks}
+\\resumeItemListEnd
+
+\\resumeSubHeadingListEnd
+
+\\vspace{-4pt}
+\\begin{itemize}[leftmargin=0.15in, label={}]
+    \\item \\textbf{Certifications:} .NET Core MVC -- Complete Guide [.NET 8 E-Commerce] (Udemy, 2025) $|$ The Complete JavaScript Course (Udemy, 2024) $|$ The Web Developer Bootcamp (Udemy, 2024)
+\\end{itemize}
+
+\\end{document}`,
+            "03_data_engineer.tex": `\\documentclass[letterpaper,10pt]{article}
 \\usepackage{cmap}
 \\usepackage{titlesec}
 \\usepackage{enumitem}
@@ -693,7 +838,7 @@ Data Systems and Integration Engineer with a strong foundation in backend softwa
 \\end{itemize}
 
 \\end{document}`,
-            "03_it_support_customer_service.tex": `\\documentclass[letterpaper,10pt]{article}
+            "04_it_support_customer_service.tex": `\\documentclass[letterpaper,10pt]{article}
 \\usepackage{cmap}
 \\usepackage{titlesec}
 \\usepackage{enumitem}

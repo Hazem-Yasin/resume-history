@@ -18,13 +18,13 @@ erDiagram
     PROJECT_ENTRY }o--o{ TECH_STACK : utilizes
 
     CAREER_TRACK {
-        string track_id PK "fullstack | data_eng | it_support_customer_service"
+        string track_id PK "fullstack | backend | data_eng | it_support_customer_service"
         string track_name "Target Professional Domain"
         string primary_value "Core value proposition"
     }
 
     RESUME_TEMPLATE {
-        string file_name PK "01_fullstack_developer.tex | 02_data_engineer.tex | 03_it_support_customer_service.tex"
+        string file_name PK "01_fullstack_developer.tex | 02_backend_developer.tex | 03_data_engineer.tex | 04_it_support_customer_service.tex"
         string track_id FK "Career Track"
         string layout "Clean ATS LaTeX (currently ~1.5 pages)"
     }
@@ -56,7 +56,7 @@ erDiagram
   * **Interactive LaTeX Editor:** Line numbers, syntax-aware live editing, undo/redo, auto-recompiling.
   * **Real-Time Live Sheet Preview:** High-fidelity Latin Modern / Computer Modern typesetting, exact Letter margins (0.45in), section titlerules, and bullet alignments matching pdflatex.
   * **Export & Print Tools:** One-click "Copy LaTeX Code" (to paste into chats for quick modifications), "Download .tex", and "Print / Save as PDF".
-  * Preloaded with the 3 active resumes (in `resumes/`) in a single dropdown. The LaTeX is embedded in the page, so re-sync it if you edit a `.tex` file.
+  * Preloaded with the 4 active resumes (in `resumes/`) in a single dropdown. The LaTeX is embedded in the page, so re-sync it if you edit a `.tex` file.
 * **[`resume_erd_reference.html`](resume_erd_reference.html)** — **Interactive Visual ERD & Knowledge Matrix:**
   * Interactive database schema cards, entity flows, and searchable tables for projects, companies, and skills.
 
@@ -67,8 +67,9 @@ erDiagram
 | Template File | Target Track | Core Tech / Focus | Highlighted Projects & Experience |
 |---|---|---|---|
 | [`resumes/01_fullstack_developer.tex`](resumes/01_fullstack_developer.tex) | **Full-Stack Developer** (Priority 1) | C#, .NET 8, ASP.NET Core Web API, Clean Architecture, Angular 20 (Signals, RxJS), React 18 (TypeScript), SQL Server, MySQL, EF Core, JWT/RBAC, Docker, Nginx, Azure, AWS S3, GitHub Actions, Azure DevOps, Bicep | `QuizBee`, `Queue Catcher`, `DiscountRadar360`, `BreakBaton`, `AssetDesk`, `SprintBoard`, `BulkyBook`, Smartly Techs |
-| [`resumes/02_data_engineer.tex`](resumes/02_data_engineer.tex) | **Data Engineer** (Priority 2) | Python (pandas, SQLAlchemy), T-SQL, SQL Server 2022, Azure SQL, MySQL 8, Star Schema, SCD Type 2, CDC, Power BI, Azure, Bicep, PowerShell | `SalesFlow` (ETL, CDC, Star Schema), `HR Analytics Data Mart` (SCD Type 2), `QuizBee` (Analytics), Smartly Techs (25% Query Optimization) |
-| [`resumes/03_it_support_customer_service.tex`](resumes/03_it_support_customer_service.tex) | **IT Support, Tech Support & Customer Service** (Priority 3) | Enterprise L1 Support, Lenovo Diagnostics, Device Manager, Windows Event Viewer, BSOD Diagnostics, CSAT (95%), SLAs, KB authoring | IBM (Lenovo Enterprise Support), `Queue Catcher`, `QuizBee`, `BreakBaton`, `DiscountRadar360`, Concentrix, Raya CX, Teleconnect, Egylière (8+ yrs) |
+| [`resumes/02_backend_developer.tex`](resumes/02_backend_developer.tex) | **Backend Developer** (Priority 2) | C#, .NET 8, ASP.NET Core Web API, Clean Architecture, EF Core, SQL Server, MySQL, JWT/RBAC, rate limiting, Docker, Nginx, xUnit | `AssetDesk` (optimistic concurrency, 52 integration tests), `SprintBoard` (state machine, multi-DB), `QuizBee`, `DiscountRadar360`, `BulkyBook`, Smartly Techs |
+| [`resumes/03_data_engineer.tex`](resumes/03_data_engineer.tex) | **Data Engineer** (Priority 3) | Python (pandas, SQLAlchemy), T-SQL, SQL Server 2022, Azure SQL, MySQL 8, Star Schema, SCD Type 2, CDC, Power BI, Azure, Bicep, PowerShell | `SalesFlow` (ETL, CDC, Star Schema), `HR Analytics Data Mart` (SCD Type 2), `QuizBee` (Analytics), Smartly Techs (25% Query Optimization) |
+| [`resumes/04_it_support_customer_service.tex`](resumes/04_it_support_customer_service.tex) | **IT Support, Tech Support & Customer Service** (Priority 3) | Enterprise L1 Support, Lenovo Diagnostics, Device Manager, Windows Event Viewer, BSOD Diagnostics, CSAT (95%), SLAs, KB authoring | IBM (Lenovo Enterprise Support), `Queue Catcher`, `QuizBee`, `BreakBaton`, `DiscountRadar360`, Concentrix, Raya CX, Teleconnect, Egylière (8+ yrs) |
 
 > **Archive:** the previous six tracks (backend, cloud/devops, game dev, plus older full-stack/data/customer-service versions) are kept in [`archive/`](archive/) and in git history. The game-dev (Unity/Maya/Blender) content only exists there.
 
