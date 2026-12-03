@@ -99,7 +99,7 @@ erDiagram
   * Escalate high-priority hardware defects to global engineering with full telemetry logs, adhering to strict SLAs.
   * Sustained **95% CSAT** on **100+ cases monthly**; authored KB articles cutting repeat tickets by **25%**.
 * **Internal Tools Developed:**
-  * **QuizBee:** Web-based training and certification platform with automated pass/fail grading used for agent onboarding.
+  * **QuizBee:** Internal onboarding assessment app. Angular 20, TypeScript, RxJS, route guards, ASP.NET Core (.NET 8), Swagger/OpenAPI, JWT, EF Core, and SQL Server. The app supports quiz authoring and assignments, randomized questions, automated multiple-choice grading, and manual essay review. Reporting includes date filters, department-level access, monthly pass rates, average scores, and score distributions. Docker Compose runs the web app, API, and database with Nginx, health checks, and startup migrations. Source also contains xUnit tests for quiz creation and question ordering. The project docs list Visual Studio, Visual Studio Code, SSMS, Angular CLI, and npm as development tools.
   * **BreakBaton:** Shift break scheduling platform with role-based access, cooldown timers, and slot management to prevent queue coverage conflicts.
   * **DiscountRadar360:** Smart notification engine built on .NET Web API delivering location- and time-triggered company discount alerts.
   * **Queue Catcher:** Browser extension monitoring IBM Pulse queue indicators and dispatching Slack alerts to 15+ agents, cutting response delays by **40%**.
