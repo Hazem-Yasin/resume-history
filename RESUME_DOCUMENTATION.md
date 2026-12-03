@@ -66,7 +66,7 @@ erDiagram
 
 | Template File | Target Track | Core Tech / Focus | Highlighted Projects & Experience |
 |---|---|---|---|
-| [`resumes/01_fullstack_developer.tex`](resumes/01_fullstack_developer.tex) | **Full-Stack Developer** (Priority 1) | C#, ASP.NET Core, Angular, React, SQL Server, MySQL, Docker, CI/CD | `QuizBee`, `Queue Catcher`, `AssetDesk`, `SprintBoard` |
+| [`resumes/01_fullstack_developer.tex`](resumes/01_fullstack_developer.tex) | **Full-Stack Developer** (Priority 1) | C#, ASP.NET Core, Angular, React, SQL Server, MySQL, Docker, CI/CD | IBM internal projects: `QuizBee`, `Queue Catcher`, `BreakBaton`; portfolio: `AssetDesk`, `SprintBoard` |
 | [`resumes/02_backend_developer.tex`](resumes/02_backend_developer.tex) | **Backend Developer** (Priority 2) | C#, ASP.NET Core, EF Core, SQL, xUnit, RabbitMQ, Redis | `AssetDesk`, `OrderStream`, `QuizBee`, `DiscountRadar360` |
 | [`resumes/03_data_engineer.tex`](resumes/03_data_engineer.tex) | **Data Engineer** (Priority 3) | Python, SQL, incremental ETL, star schema, SCD Type 2, data quality | `SalesFlow`, QuizBee reporting, SQL Server tuning |
 | [`resumes/04_it_support_customer_service.tex`](resumes/04_it_support_customer_service.tex) | **IT Support & Customer Service** (Priority 4) | L1 support, ServiceNow, CRM, Windows diagnostics, PowerShell | `SupportKit`, IBM, Concentrix, Raya CX, Teleconnect, Egylière |
